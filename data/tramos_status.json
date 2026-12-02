@@ -1,14 +1,14 @@
 {
-  "generado_en_utc": "2026-12-01T10:25:57.151543+00:00",
+  "generado_en_utc": "2026-12-02T17:15:52.783657+00:00",
   "cesta": {
-    "caida_usd_pct": -19.11,
-    "caida_eur_pct": -16.31,
+    "caida_usd_pct": -14.64,
+    "caida_eur_pct": -11.32,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.08832
+    "eur_usd": 1.08386
   },
   "puerta_1": {
-    "umbral_pct": 15,
-    "accion_sugerida": "UN tramo completo",
+    "umbral_pct": 10,
+    "accion_sugerida": "MEDIO tramo",
     "estado": "DISPARADO",
     "cooldown_ok": true,
     "cooldown_msg": "",
@@ -19,58 +19,58 @@
     {
       "ticker": "EQIX",
       "peso_pct": 17,
-      "precio": 983.3,
+      "precio": 1021.5,
       "max_52s": 1115.94,
-      "caida_pct": -11.9,
+      "caida_pct": -8.5,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ASML",
       "peso_pct": 16,
-      "precio": 1316.13,
+      "precio": 1314.6,
       "max_52s": 1989.44,
-      "caida_pct": -33.8,
+      "caida_pct": -33.9,
       "senal_idiosincratica": true
     },
     {
       "ticker": "TSM",
       "peso_pct": 15,
-      "precio": 365.37,
+      "precio": 371.25,
       "max_52s": 485.8,
-      "caida_pct": -24.8,
+      "caida_pct": -23.6,
       "senal_idiosincratica": false
     },
     {
       "ticker": "PWR",
       "peso_pct": 14,
-      "precio": 596.25,
+      "precio": 680.95,
       "max_52s": 785.24,
-      "caida_pct": -24.1,
+      "caida_pct": -13.3,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ANET",
       "peso_pct": 14,
-      "precio": 182.13,
+      "precio": 197.06,
       "max_52s": 216.74,
-      "caida_pct": -16.0,
+      "caida_pct": -9.1,
       "senal_idiosincratica": false
     },
     {
       "ticker": "AVGO",
       "peso_pct": 13,
-      "precio": 324.3,
+      "precio": 339.92,
       "max_52s": 481.57,
-      "caida_pct": -32.7,
+      "caida_pct": -29.4,
       "senal_idiosincratica": true
     },
     {
       "ticker": "ETN",
       "peso_pct": 11,
-      "precio": 330.46,
+      "precio": 352.48,
       "max_52s": 459.96,
-      "caida_pct": -28.2,
-      "senal_idiosincratica": true
+      "caida_pct": -23.4,
+      "senal_idiosincratica": false
     }
   ]
 }
