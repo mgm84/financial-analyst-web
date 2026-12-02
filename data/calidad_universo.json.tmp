@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-01T11:08:03.926743+00:00",
+  "generado_en_utc": "2026-12-02T17:44:47.108603+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -20640,18 +20640,14 @@
       "subindustria": "Diversified Support Services",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
+      "ultima_fecha_reporte": "2026-10-31",
       "mediana_rentabilidad_8a": 0.276,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": -2.33,
+      "deuda_neta_ebitda": -1.15,
       "variacion_2020": -0.07,
       "variacion_2022": 0.11,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 0.3365
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 0.3516
@@ -20786,29 +20782,29 @@
         },
         {
           "fecha": "2026-01-31",
-          "denominador": 1.4434
+          "denominador": 1.4448
         },
         {
           "fecha": "2026-04-30",
-          "denominador": 1.3875
+          "denominador": 1.4205
         },
         {
           "fecha": "2026-07-31",
           "denominador": 1.3243
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 1.2067
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 7.8,
-        "crecimiento_anterior_3a": 19.7,
-        "margen_reciente": 44.9,
-        "margen_anterior": 46.9
+        "crecimiento_reciente_3a": 6.9,
+        "crecimiento_anterior_3a": 20.3,
+        "margen_reciente": 44.6,
+        "margen_anterior": 46.5
       },
       "deterioro_doble": true,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "GLW",
@@ -49628,64 +49624,60 @@
       "subindustria": "Semiconductors",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-01",
+      "ultima_fecha_reporte": "2026-10-31",
       "mediana_rentabilidad_8a": -0.012,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 0.48,
+      "deuda_neta_ebitda": 0.34,
       "variacion_2020": NaN,
       "variacion_2022": NaN,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
         {
-          "fecha": "2017-07-31",
-          "denominador": 0.856
-        },
-        {
-          "fecha": "2017-10-31",
+          "fecha": "2017-10-28",
           "denominador": 1.052
         },
         {
-          "fecha": "2018-01-31",
+          "fecha": "2018-02-03",
           "denominador": 1.0391
         },
         {
-          "fecha": "2018-04-30",
+          "fecha": "2018-05-05",
           "denominador": 1.0172
         },
         {
-          "fecha": "2018-07-31",
+          "fecha": "2018-08-04",
           "denominador": 0.822
         },
         {
-          "fecha": "2018-10-31",
+          "fecha": "2018-11-03",
           "denominador": 0.8166
         },
         {
-          "fecha": "2019-01-31",
+          "fecha": "2019-02-02",
           "denominador": 0.7742
         },
         {
-          "fecha": "2019-04-30",
+          "fecha": "2019-05-04",
           "denominador": 0.8189
         },
         {
-          "fecha": "2019-07-31",
+          "fecha": "2019-08-03",
           "denominador": 0.828
         },
         {
-          "fecha": "2019-10-31",
+          "fecha": "2019-11-02",
           "denominador": 0.4744
         },
         {
-          "fecha": "2020-01-31",
+          "fecha": "2020-02-01",
           "denominador": 0.405
         },
         {
-          "fecha": "2020-04-30",
+          "fecha": "2020-05-02",
           "denominador": 0.3995
         },
         {
-          "fecha": "2020-07-31",
+          "fecha": "2020-08-01",
           "denominador": 0.6295
         },
         {
@@ -49693,7 +49685,7 @@
           "denominador": 0.8894
         },
         {
-          "fecha": "2021-01-31",
+          "fecha": "2021-01-30",
           "denominador": 1.0143
         },
         {
@@ -49709,7 +49701,7 @@
           "denominador": 0.5659
         },
         {
-          "fecha": "2022-01-31",
+          "fecha": "2022-01-29",
           "denominador": 0.7337
         },
         {
@@ -49725,7 +49717,7 @@
           "denominador": 1.2524
         },
         {
-          "fecha": "2023-01-31",
+          "fecha": "2023-01-28",
           "denominador": 1.2545
         },
         {
@@ -49741,7 +49733,7 @@
           "denominador": 0.9863
         },
         {
-          "fecha": "2024-01-31",
+          "fecha": "2024-02-03",
           "denominador": 1.1799
         },
         {
@@ -49757,7 +49749,7 @@
           "denominador": 1.6302
         },
         {
-          "fecha": "2025-01-31",
+          "fecha": "2025-02-01",
           "denominador": 1.6055
         },
         {
@@ -49770,7 +49762,7 @@
         },
         {
           "fecha": "2025-11-01",
-          "denominador": 1.8141
+          "denominador": 1.8271
         },
         {
           "fecha": "2026-01-31",
@@ -49783,20 +49775,20 @@
         {
           "fecha": "2026-08-01",
           "denominador": 1.8781
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 1.9682
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 15.5,
-        "crecimiento_anterior_3a": 30.0,
-        "margen_reciente": 46.4,
-        "margen_anterior": 47.6
+        "crecimiento_reciente_3a": 18.9,
+        "crecimiento_anterior_3a": 29.0,
+        "margen_reciente": 47.8,
+        "margen_anterior": 46.6
       },
-      "deterioro_doble": true,
-      "solapa_cartera_ia": true,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "deterioro_doble": false,
+      "solapa_cartera_ia": true
     },
     {
       "ticker": "MAS",
@@ -54235,18 +54227,14 @@
       "subindustria": "Technology Hardware, Storage & Peripherals",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
-      "mediana_rentabilidad_8a": 0.088,
-      "pct_trimestres_sostenido": 0.5,
-      "deuda_neta_ebitda": -0.5,
+      "ultima_fecha_reporte": "2026-10-30",
+      "mediana_rentabilidad_8a": 1.018,
+      "pct_trimestres_sostenido": 0.53,
+      "deuda_neta_ebitda": -0.41,
       "variacion_2020": 0.29,
       "variacion_2022": 1.11,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-28",
-          "denominador": 2.9964
-        },
         {
           "fecha": "2017-10-27",
           "denominador": 3.6945
@@ -54256,7 +54244,7 @@
           "denominador": 4.5299
         },
         {
-          "fecha": "2018-04-30",
+          "fecha": "2018-04-27",
           "denominador": 4.8828
         },
         {
@@ -54272,7 +54260,7 @@
           "denominador": 4.902
         },
         {
-          "fecha": "2019-04-30",
+          "fecha": "2019-04-26",
           "denominador": 4.6908
         },
         {
@@ -54288,7 +54276,7 @@
           "denominador": 4.1092
         },
         {
-          "fecha": "2020-04-30",
+          "fecha": "2020-04-24",
           "denominador": 4.2162
         },
         {
@@ -54320,7 +54308,7 @@
           "denominador": 5.0786
         },
         {
-          "fecha": "2022-04-30",
+          "fecha": "2022-04-29",
           "denominador": 4.3202
         },
         {
@@ -54336,7 +54324,7 @@
           "denominador": 4.6347
         },
         {
-          "fecha": "2023-04-30",
+          "fecha": "2023-04-28",
           "denominador": 4.0
         },
         {
@@ -54352,7 +54340,7 @@
           "denominador": 5.4929
         },
         {
-          "fecha": "2024-04-30",
+          "fecha": "2024-04-26",
           "denominador": 7.217
         },
         {
@@ -54390,20 +54378,20 @@
         {
           "fecha": "2026-07-31",
           "denominador": 8.25
+        },
+        {
+          "fecha": "2026-10-30",
+          "denominador": 9.595
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 2.7,
-        "crecimiento_anterior_3a": 4.9,
-        "margen_reciente": 70.6,
-        "margen_anterior": 66.7
+        "crecimiento_reciente_3a": 5.0,
+        "crecimiento_anterior_3a": 4.7,
+        "margen_reciente": 70.2,
+        "margen_anterior": 67.1
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "NFLX",
@@ -56713,18 +56701,14 @@
       "subindustria": "Steel",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-09-30",
+      "ultima_fecha_reporte": "2026-10-03",
       "mediana_rentabilidad_8a": 0.154,
       "pct_trimestres_sostenido": 0.5,
-      "deuda_neta_ebitda": NaN,
+      "deuda_neta_ebitda": 0.52,
       "variacion_2020": -0.48,
       "variacion_2022": 0.6,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-01",
-          "denominador": 2.0724
-        },
         {
           "fecha": "2017-09-30",
           "denominador": 2.3778
@@ -56823,7 +56807,7 @@
         },
         {
           "fecha": "2023-09-30",
-          "denominador": 24.7165
+          "denominador": 24.5509
         },
         {
           "fecha": "2023-12-31",
@@ -56855,7 +56839,7 @@
         },
         {
           "fecha": "2025-10-04",
-          "denominador": -1.4294
+          "denominador": -1.4369
         },
         {
           "fecha": "2025-12-31",
@@ -56866,8 +56850,12 @@
           "denominador": 2.3201
         },
         {
-          "fecha": "2026-06-30",
+          "fecha": "2026-07-04",
           "denominador": 6.9278
+        },
+        {
+          "fecha": "2026-10-03",
+          "denominador": 11.7247
         }
       ],
       "trayectoria_negocio": {
@@ -56877,11 +56865,7 @@
         "margen_anterior": 26.8
       },
       "deterioro_doble": true,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": false,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "NVDA",
