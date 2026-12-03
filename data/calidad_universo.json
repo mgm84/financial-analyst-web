@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-02T17:44:47.158015+00:00",
+  "generado_en_utc": "2026-12-03T21:44:21.410007+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -12162,18 +12162,14 @@
       "subindustria": "Distillers & Vintners",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
-      "mediana_rentabilidad_8a": 0.196,
-      "pct_trimestres_sostenido": 0.72,
-      "deuda_neta_ebitda": 1.76,
+      "ultima_fecha_reporte": "2026-10-31",
+      "mediana_rentabilidad_8a": 0.184,
+      "pct_trimestres_sostenido": 0.69,
+      "deuda_neta_ebitda": 1.73,
       "variacion_2020": -0.0,
       "variacion_2022": 0.07,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 1.0083
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 1.1194
@@ -12317,20 +12313,24 @@
         {
           "fecha": "2026-07-31",
           "denominador": 2.0139
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": Infinity
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": -2.3,
-        "crecimiento_anterior_3a": 7.6,
-        "margen_reciente": 59.8,
-        "margen_anterior": 60.2
+        "crecimiento_reciente_3a": -2.6,
+        "crecimiento_anterior_3a": 8.1,
+        "margen_reciente": 59.6,
+        "margen_anterior": 60.4
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
       "pasa_deuda": true,
       "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "BLDR",
@@ -20464,10 +20464,10 @@
       "subindustria": "Health Care Supplies",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
+      "ultima_fecha_reporte": "2026-10-31",
       "mediana_rentabilidad_8a": 0.044,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 3.73,
+      "deuda_neta_ebitda": 2.57,
       "variacion_2020": -0.27,
       "variacion_2022": -0.07,
       "metrica_valoracion": "P/FCF",
@@ -24635,10 +24635,10 @@
       "subindustria": "Consumer Staples Merchandise Retail",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
-      "mediana_rentabilidad_8a": 0.103,
-      "pct_trimestres_sostenido": 0.06,
-      "deuda_neta_ebitda": 3.7,
+      "ultima_fecha_reporte": "2026-10-30",
+      "mediana_rentabilidad_8a": 0.097,
+      "pct_trimestres_sostenido": 0.03,
+      "deuda_neta_ebitda": NaN,
       "variacion_2020": 0.13,
       "variacion_2022": -0.18,
       "metrica_valoracion": "P/FCF",
@@ -24781,22 +24781,22 @@
         },
         {
           "fecha": "2026-01-30",
-          "denominador": 13.9341
+          "denominador": 10.8144
         },
         {
           "fecha": "2026-05-01",
-          "denominador": 13.0535
+          "denominador": 9.9373
         },
         {
           "fecha": "2026-07-31",
-          "denominador": 12.1942
+          "denominador": 9.0772
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 4.3,
-        "crecimiento_anterior_3a": 9.5,
-        "margen_reciente": 29.9,
-        "margen_anterior": 31.5
+        "crecimiento_reciente_3a": 4.0,
+        "crecimiento_anterior_3a": 8.6,
+        "margen_reciente": 30.1,
+        "margen_anterior": 31.3
       },
       "deterioro_doble": true,
       "solapa_cartera_ia": false,
@@ -38675,25 +38675,21 @@
       "subindustria": "Packaged Foods & Meats",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-26",
-      "mediana_rentabilidad_8a": 0.09,
-      "pct_trimestres_sostenido": 0.09,
-      "deuda_neta_ebitda": 2.35,
+      "ultima_fecha_reporte": "2026-10-25",
+      "mediana_rentabilidad_8a": 0.091,
+      "pct_trimestres_sostenido": 0.16,
+      "deuda_neta_ebitda": 1.82,
       "variacion_2020": -0.07,
       "variacion_2022": -0.15,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
         {
-          "fecha": "2017-07-30",
-          "denominador": 1.297
-        },
-        {
-          "fecha": "2017-10-31",
-          "denominador": 1.5079
+          "fecha": "2017-10-29",
+          "denominador": 1.51
         },
         {
           "fecha": "2018-01-28",
-          "denominador": 1.6653
+          "denominador": 1.6602
         },
         {
           "fecha": "2018-04-29",
@@ -38704,7 +38700,7 @@
           "denominador": 1.6623
         },
         {
-          "fecha": "2018-10-31",
+          "fecha": "2018-10-28",
           "denominador": 1.5802
         },
         {
@@ -38720,7 +38716,7 @@
           "denominador": 1.4905
         },
         {
-          "fecha": "2019-10-31",
+          "fecha": "2019-10-27",
           "denominador": 1.2257
         },
         {
@@ -38736,7 +38732,7 @@
           "denominador": 1.5791
         },
         {
-          "fecha": "2020-10-31",
+          "fecha": "2020-10-25",
           "denominador": 1.3898
         },
         {
@@ -38768,6 +38764,10 @@
           "denominador": 1.9008
         },
         {
+          "fecha": "2022-10-30",
+          "denominador": 1.5568
+        },
+        {
           "fecha": "2023-01-29",
           "denominador": 1.2568
         },
@@ -38780,6 +38780,10 @@
           "denominador": 1.5358
         },
         {
+          "fecha": "2023-10-29",
+          "denominador": 1.4189
+        },
+        {
           "fecha": "2024-01-28",
           "denominador": 1.7669
         },
@@ -38790,6 +38794,10 @@
         {
           "fecha": "2024-07-28",
           "denominador": 1.6438
+        },
+        {
+          "fecha": "2024-10-27",
+          "denominador": 1.8387
         },
         {
           "fecha": "2025-01-26",
@@ -38818,17 +38826,21 @@
         {
           "fecha": "2026-07-26",
           "denominador": 1.417
+        },
+        {
+          "fecha": "2026-10-25",
+          "denominador": 1.4733
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": -0.5,
-        "crecimiento_anterior_3a": 9.2,
-        "margen_reciente": 16.3,
-        "margen_anterior": 17.2
+        "crecimiento_reciente_3a": -0.2,
+        "crecimiento_anterior_3a": 8.9,
+        "margen_reciente": 16.2,
+        "margen_anterior": 17.0
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
-      "pasa_deuda": false,
+      "pasa_deuda": true,
       "pasa_rentabilidad": false,
       "pasa_consistencia": false,
       "supera_filtro_calidad": false
@@ -45889,12 +45901,12 @@
       "subindustria": "Food Retail",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-15",
-      "mediana_rentabilidad_8a": 0.078,
+      "ultima_fecha_reporte": "2026-11-07",
+      "mediana_rentabilidad_8a": 0.081,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 4.0,
+      "deuda_neta_ebitda": NaN,
       "variacion_2020": 0.1,
-      "variacion_2022": 0.77,
+      "variacion_2022": 0.79,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
         {
@@ -45956,6 +45968,10 @@
         {
           "fecha": "2021-01-30",
           "denominador": 5.1905
+        },
+        {
+          "fecha": "2021-05-22",
+          "denominador": 2.4358
         },
         {
           "fecha": "2021-08-14",
@@ -46027,26 +46043,26 @@
         },
         {
           "fecha": "2025-11-08",
-          "denominador": 3.4321
+          "denominador": 3.4641
         },
         {
           "fecha": "2026-01-31",
-          "denominador": 5.5927
+          "denominador": 5.477
         },
         {
           "fecha": "2026-05-23",
-          "denominador": 4.6927
+          "denominador": 4.6049
         },
         {
           "fecha": "2026-08-15",
-          "denominador": 3.7368
+          "denominador": 3.9211
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 0.1,
-        "crecimiento_anterior_3a": 5.8,
-        "margen_reciente": 22.9,
-        "margen_anterior": 22.0
+        "crecimiento_reciente_3a": 0.2,
+        "crecimiento_anterior_3a": 5.3,
+        "margen_reciente": 23.0,
+        "margen_anterior": 21.9
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
@@ -66405,18 +66421,14 @@
       "subindustria": "Application Software",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
-      "mediana_rentabilidad_8a": 0.023,
+      "ultima_fecha_reporte": "2026-10-31",
+      "mediana_rentabilidad_8a": 0.024,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 2.28,
+      "deuda_neta_ebitda": 2.6,
       "variacion_2020": -0.85,
       "variacion_2022": NaN,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 2.54
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 2.5102
@@ -66531,7 +66543,7 @@
         },
         {
           "fecha": "2024-10-31",
-          "denominador": 12.1785
+          "denominador": 12.3047
         },
         {
           "fecha": "2025-01-31",
@@ -66547,7 +66559,7 @@
         },
         {
           "fecha": "2025-10-31",
-          "denominador": 13.4044
+          "denominador": 13.5452
         },
         {
           "fecha": "2026-01-31",
@@ -66560,13 +66572,17 @@
         {
           "fecha": "2026-07-31",
           "denominador": 18.458
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 17.5492
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 9.9,
-        "crecimiento_anterior_3a": 21.8,
-        "margen_reciente": 77.1,
-        "margen_anterior": 73.8
+        "crecimiento_reciente_3a": 10.0,
+        "crecimiento_anterior_3a": 20.5,
+        "margen_reciente": 77.3,
+        "margen_anterior": 73.9
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
@@ -75351,10 +75367,10 @@
       "subindustria": "Other Specialty Retail",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-01",
-      "mediana_rentabilidad_8a": 0.29,
+      "ultima_fecha_reporte": "2026-10-31",
+      "mediana_rentabilidad_8a": 0.287,
       "pct_trimestres_sostenido": 0.88,
-      "deuda_neta_ebitda": 1.14,
+      "deuda_neta_ebitda": NaN,
       "variacion_2020": -0.53,
       "variacion_2022": 0.48,
       "metrica_valoracion": "P/FCF",
@@ -75368,7 +75384,7 @@
           "denominador": 3.4168
         },
         {
-          "fecha": "2018-01-31",
+          "fecha": "2018-02-03",
           "denominador": 5.5251
         },
         {
@@ -75384,7 +75400,7 @@
           "denominador": 10.5391
         },
         {
-          "fecha": "2019-01-31",
+          "fecha": "2019-02-02",
           "denominador": 10.7933
         },
         {
@@ -75400,7 +75416,7 @@
           "denominador": 11.5523
         },
         {
-          "fecha": "2020-01-31",
+          "fecha": "2020-02-01",
           "denominador": 14.0355
         },
         {
@@ -75416,7 +75432,7 @@
           "denominador": 11.1182
         },
         {
-          "fecha": "2021-01-31",
+          "fecha": "2021-01-30",
           "denominador": 11.6173
         },
         {
@@ -75432,7 +75448,7 @@
           "denominador": 15.0499
         },
         {
-          "fecha": "2022-01-31",
+          "fecha": "2022-01-29",
           "denominador": 16.575
         },
         {
@@ -75448,7 +75464,7 @@
           "denominador": 18.478
         },
         {
-          "fecha": "2023-01-31",
+          "fecha": "2023-01-28",
           "denominador": 22.9478
         },
         {
@@ -75464,7 +75480,7 @@
           "denominador": 17.2126
         },
         {
-          "fecha": "2024-01-31",
+          "fecha": "2024-02-03",
           "denominador": 21.3341
         },
         {
@@ -75493,30 +75509,30 @@
         },
         {
           "fecha": "2025-11-01",
-          "denominador": 23.183
+          "denominador": 23.2
         },
         {
           "fecha": "2026-01-31",
-          "denominador": 21.9056
+          "denominador": 23.737
         },
         {
           "fecha": "2026-05-02",
-          "denominador": 23.8418
+          "denominador": 25.716
         },
         {
           "fecha": "2026-08-01",
-          "denominador": 24.5227
+          "denominador": 26.693
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 6.8,
-        "crecimiento_anterior_3a": 15.2,
+        "crecimiento_reciente_3a": 6.6,
+        "crecimiento_anterior_3a": 17.3,
         "margen_reciente": 39.1,
-        "margen_anterior": 38.8
+        "margen_anterior": 39.2
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
-      "pasa_deuda": true,
+      "pasa_deuda": false,
       "pasa_rentabilidad": true,
       "pasa_consistencia": true,
       "supera_filtro_calidad": false
@@ -76759,18 +76775,14 @@
       "subindustria": "Health Care Technology",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
+      "ultima_fecha_reporte": "2026-10-31",
       "mediana_rentabilidad_8a": 0.874,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": -6.56,
+      "deuda_neta_ebitda": -6.69,
       "variacion_2020": -0.83,
       "variacion_2022": 0.19,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 1.3797
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 1.4212
@@ -76901,7 +76913,7 @@
         },
         {
           "fecha": "2025-10-31",
-          "denominador": 8.0659
+          "denominador": 8.019
         },
         {
           "fecha": "2026-01-31",
@@ -76914,12 +76926,16 @@
         {
           "fecha": "2026-07-31",
           "denominador": 9.9502
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 10.0961
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 14.7,
-        "crecimiento_anterior_3a": 23.7,
-        "margen_reciente": 74.6,
+        "crecimiento_reciente_3a": 15.3,
+        "crecimiento_anterior_3a": 21.7,
+        "margen_reciente": 74.8,
         "margen_anterior": 71.8
       },
       "deterioro_doble": false,
