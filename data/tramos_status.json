@@ -1,15 +1,15 @@
 {
-  "generado_en_utc": "2026-12-02T17:15:52.783657+00:00",
+  "generado_en_utc": "2026-12-03T21:21:36.603875+00:00",
   "cesta": {
-    "caida_usd_pct": -14.64,
-    "caida_eur_pct": -11.32,
+    "caida_usd_pct": -13.51,
+    "caida_eur_pct": -9.97,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.08386
+    "eur_usd": 1.0817
   },
   "puerta_1": {
-    "umbral_pct": 10,
-    "accion_sugerida": "MEDIO tramo",
-    "estado": "DISPARADO",
+    "umbral_pct": null,
+    "accion_sugerida": null,
+    "estado": "sin senal",
     "cooldown_ok": true,
     "cooldown_msg": "",
     "escalones_usados": [],
@@ -19,57 +19,57 @@
     {
       "ticker": "EQIX",
       "peso_pct": 17,
-      "precio": 1021.5,
+      "precio": 1016.84,
       "max_52s": 1115.94,
-      "caida_pct": -8.5,
+      "caida_pct": -8.9,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ASML",
       "peso_pct": 16,
-      "precio": 1314.6,
+      "precio": 1368.22,
       "max_52s": 1989.44,
-      "caida_pct": -33.9,
+      "caida_pct": -31.2,
       "senal_idiosincratica": true
     },
     {
       "ticker": "TSM",
       "peso_pct": 15,
-      "precio": 371.25,
+      "precio": 376.05,
       "max_52s": 485.8,
-      "caida_pct": -23.6,
+      "caida_pct": -22.6,
       "senal_idiosincratica": false
     },
     {
       "ticker": "PWR",
       "peso_pct": 14,
-      "precio": 680.95,
+      "precio": 680.28,
       "max_52s": 785.24,
-      "caida_pct": -13.3,
+      "caida_pct": -13.4,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ANET",
       "peso_pct": 14,
-      "precio": 197.06,
+      "precio": 201.15,
       "max_52s": 216.74,
-      "caida_pct": -9.1,
+      "caida_pct": -7.2,
       "senal_idiosincratica": false
     },
     {
       "ticker": "AVGO",
       "peso_pct": 13,
-      "precio": 339.92,
+      "precio": 344.08,
       "max_52s": 481.57,
-      "caida_pct": -29.4,
+      "caida_pct": -28.6,
       "senal_idiosincratica": true
     },
     {
       "ticker": "ETN",
       "peso_pct": 11,
-      "precio": 352.48,
+      "precio": 356.01,
       "max_52s": 459.96,
-      "caida_pct": -23.4,
+      "caida_pct": -22.6,
       "senal_idiosincratica": false
     }
   ]
