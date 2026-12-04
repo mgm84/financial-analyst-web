@@ -1,15 +1,15 @@
 {
-  "generado_en_utc": "2026-12-03T21:21:36.603875+00:00",
+  "generado_en_utc": "2026-12-04T10:56:33.009048+00:00",
   "cesta": {
-    "caida_usd_pct": -13.51,
-    "caida_eur_pct": -9.97,
+    "caida_usd_pct": -13.57,
+    "caida_eur_pct": -10.04,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.0817
+    "eur_usd": 1.08182
   },
   "puerta_1": {
-    "umbral_pct": null,
-    "accion_sugerida": null,
-    "estado": "sin senal",
+    "umbral_pct": 10,
+    "accion_sugerida": "MEDIO tramo",
+    "estado": "DISPARADO",
     "cooldown_ok": true,
     "cooldown_msg": "",
     "escalones_usados": [],
