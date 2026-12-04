@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-03",
-  "generado_en_utc": "2026-12-03T21:44:55.158019+00:00",
+  "fecha": "2026-12-04",
+  "generado_en_utc": "2026-12-04T11:13:14.205382+00:00",
   "universo_calculable": 60,
   "bajo_umbral": 18,
   "tickers_bajo_umbral": [
@@ -385,17 +385,17 @@
         "ticker": "PG",
         "sector": "Consumer Staples",
         "subindustria": "Personal Care Products",
-        "precio": 175.13,
-        "variacion_1d": 0.46,
+        "precio": 175.15,
+        "variacion_1d": 0.48,
         "vs_max_52s": 0.0,
-        "vs_max_9a": -2.54,
+        "vs_max_9a": -2.53,
         "metrica": "P/FCF",
-        "ratio_hoy": 27.48,
+        "ratio_hoy": 27.49,
         "mediana_historica": 24.1,
         "trimestres_mas_barato": 30,
         "trimestres_totales": 36,
         "percentil": 83,
-        "cuanto_mas_barata": -14.0,
+        "cuanto_mas_barata": -14.1,
         "puesto_general": 38
       },
       {
