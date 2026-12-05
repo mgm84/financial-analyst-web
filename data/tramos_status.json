@@ -1,10 +1,10 @@
 {
-  "generado_en_utc": "2026-12-04T10:56:33.009048+00:00",
+  "generado_en_utc": "2026-12-05T03:21:57.333141+00:00",
   "cesta": {
-    "caida_usd_pct": -13.57,
-    "caida_eur_pct": -10.04,
+    "caida_usd_pct": -16.59,
+    "caida_eur_pct": -13.28,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.08182
+    "eur_usd": 1.08295
   },
   "puerta_1": {
     "umbral_pct": 10,
@@ -19,58 +19,58 @@
     {
       "ticker": "EQIX",
       "peso_pct": 17,
-      "precio": 1016.84,
+      "precio": 1014.52,
       "max_52s": 1115.94,
-      "caida_pct": -8.9,
+      "caida_pct": -9.1,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ASML",
       "peso_pct": 16,
-      "precio": 1368.22,
+      "precio": 1323.35,
       "max_52s": 1989.44,
-      "caida_pct": -31.2,
+      "caida_pct": -33.5,
       "senal_idiosincratica": true
     },
     {
       "ticker": "TSM",
       "peso_pct": 15,
-      "precio": 376.05,
+      "precio": 358.41,
       "max_52s": 485.8,
-      "caida_pct": -22.6,
-      "senal_idiosincratica": false
+      "caida_pct": -26.2,
+      "senal_idiosincratica": true
     },
     {
       "ticker": "PWR",
       "peso_pct": 14,
-      "precio": 680.28,
+      "precio": 654.85,
       "max_52s": 785.24,
-      "caida_pct": -13.4,
+      "caida_pct": -16.6,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ANET",
       "peso_pct": 14,
-      "precio": 201.15,
+      "precio": 196.05,
       "max_52s": 216.74,
-      "caida_pct": -7.2,
+      "caida_pct": -9.5,
       "senal_idiosincratica": false
     },
     {
       "ticker": "AVGO",
       "peso_pct": 13,
-      "precio": 344.08,
+      "precio": 317.18,
       "max_52s": 481.57,
-      "caida_pct": -28.6,
+      "caida_pct": -34.1,
       "senal_idiosincratica": true
     },
     {
       "ticker": "ETN",
       "peso_pct": 11,
-      "precio": 356.01,
+      "precio": 342.78,
       "max_52s": 459.96,
-      "caida_pct": -22.6,
-      "senal_idiosincratica": false
+      "caida_pct": -25.5,
+      "senal_idiosincratica": true
     }
   ]
 }
