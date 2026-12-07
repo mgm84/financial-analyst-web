@@ -1,10 +1,10 @@
 {
-  "generado_en_utc": "2026-12-06T02:59:26.985873+00:00",
+  "generado_en_utc": "2026-12-07T03:00:47.513758+00:00",
   "cesta": {
     "caida_usd_pct": -16.52,
-    "caida_eur_pct": -13.2,
+    "caida_eur_pct": -13.18,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.08295
+    "eur_usd": 1.0827
   },
   "puerta_1": {
     "umbral_pct": 10,
