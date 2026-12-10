@@ -1,5 +1,5 @@
 {
-  "_comentario": "Cantidades de titulos por posicion, mantenido a mano por Mariano -- NO lo toca ningun script automatico. Editar aqui cuando compres/vendas y hacer commit; la siguiente ejecucion diaria ya lo recoge en dashboard y correo. null = cantidad sin confirmar todavia, se excluye del calculo de patrimonio (nunca se asume 0). PLTR: vendida en su totalidad (2026-09-15) -- eliminada de Equity_DEGIRO, no puesta a 0.",
+  "_comentario": "Cantidades de titulos por posicion, mantenido a mano por Mariano -- NO lo toca ningun script automatico. Editar aqui cuando compres/vendas y hacer commit; la siguiente ejecucion diaria ya lo recoge en dashboard y correo. null = cantidad sin confirmar todavia, se excluye del calculo de patrimonio (nunca se asume 0). PLTR: vendida en su totalidad (2026-09-15) -- eliminada de Equity_DEGIRO, no puesta a 0. Pensiones: NO son tickers de mercado -- son codigos de registro DGSFP de planes de pension (ver fetch_pension_plan.py). Su valor liquidativo NO viene de FMP/yfinance, se obtiene por scraping de quefondos.com y puede llevar unos dias de retraso -- aceptado explicitamente, no es un error del pipeline.",
   "IA": {
     "EQIX": 6,
     "ASML": 4,
@@ -23,5 +23,8 @@
     "QQQ": 3,
     "QQQM": 11,
     "IVW": 1
+  },
+  "Pensiones": {
+    "N2247": 113.845929
   }
 }
