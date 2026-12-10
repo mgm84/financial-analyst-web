@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-09T06:58:41.428292+00:00",
+  "generado_en_utc": "2026-12-10T10:39:36.462792+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -887,18 +887,14 @@
       "subindustria": "Application Software",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-28",
-      "mediana_rentabilidad_8a": 0.348,
+      "ultima_fecha_reporte": "2026-11-27",
+      "mediana_rentabilidad_8a": 0.352,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": 0.11,
+      "deuda_neta_ebitda": 0.06,
       "variacion_2020": 0.26,
       "variacion_2022": 0.1,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-09-01",
-          "denominador": 5.1682
-        },
         {
           "fecha": "2017-12-01",
           "denominador": 5.4688
@@ -1001,31 +997,31 @@
         },
         {
           "fecha": "2024-03-01",
-          "denominador": 14.1425
+          "denominador": 14.2259
         },
         {
           "fecha": "2024-05-31",
-          "denominador": 14.0111
+          "denominador": 14.1197
         },
         {
           "fecha": "2024-08-30",
-          "denominador": 14.5112
+          "denominador": 14.6205
         },
         {
           "fecha": "2024-11-29",
-          "denominador": 17.6614
+          "denominador": 17.772
         },
         {
           "fecha": "2025-02-28",
-          "denominador": 20.9612
+          "denominador": 20.9863
         },
         {
           "fecha": "2025-05-30",
-          "denominador": 21.7945
+          "denominador": 22.0028
         },
         {
           "fecha": "2025-08-29",
-          "denominador": 22.3233
+          "denominador": 22.6338
         },
         {
           "fecha": "2025-11-28",
@@ -1037,25 +1033,25 @@
         },
         {
           "fecha": "2026-05-29",
-          "denominador": 26.4353
+          "denominador": 25.5721
         },
         {
           "fecha": "2026-08-28",
-          "denominador": 27.6937
+          "denominador": 26.8152
+        },
+        {
+          "fecha": "2026-11-27",
+          "denominador": 25.609
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 10.9,
-        "crecimiento_anterior_3a": 15.6,
-        "margen_reciente": 89.0,
+        "crecimiento_reciente_3a": 11.0,
+        "crecimiento_anterior_3a": 15.2,
+        "margen_reciente": 89.1,
         "margen_anterior": 87.9
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "AMD",
@@ -8387,7 +8383,11 @@
         "margen_anterior": 52.3
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": true,
+      "pasa_consistencia": true,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "AVY",
@@ -11626,20 +11626,16 @@
       "subindustria": "Semiconductors",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-02",
+      "ultima_fecha_reporte": "2026-11-01",
       "mediana_rentabilidad_8a": 0.118,
-      "pct_trimestres_sostenido": 0.31,
-      "deuda_neta_ebitda": 0.68,
-      "variacion_2020": -0.19,
+      "pct_trimestres_sostenido": 0.34,
+      "deuda_neta_ebitda": 0.45,
+      "variacion_2020": -0.22,
       "variacion_2022": 0.86,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
         {
-          "fecha": "2017-07-31",
-          "denominador": 1.1045
-        },
-        {
-          "fecha": "2017-10-31",
+          "fecha": "2017-10-29",
           "denominador": 1.2929
         },
         {
@@ -11653,6 +11649,10 @@
         {
           "fecha": "2018-11-04",
           "denominador": 1.9492
+        },
+        {
+          "fecha": "2019-02-03",
+          "denominador": 2.1033
         },
         {
           "fecha": "2019-05-05",
@@ -11773,20 +11773,20 @@
         {
           "fecha": "2026-08-02",
           "denominador": 8.0628
+        },
+        {
+          "fecha": "2026-11-01",
+          "denominador": 9.2751
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 29.2,
-        "crecimiento_anterior_3a": 14.9,
-        "margen_reciente": 66.2,
-        "margen_anterior": 64.7
+        "crecimiento_reciente_3a": 34.1,
+        "crecimiento_anterior_3a": 15.0,
+        "margen_reciente": 66.4,
+        "margen_anterior": 65.6
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": true,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": true
     },
     {
       "ticker": "BR",
@@ -14410,7 +14410,11 @@
         "margen_anterior": 21.9
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "CAT",
@@ -48529,7 +48533,11 @@
         "margen_anterior": 57.0
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": true,
+      "pasa_consistencia": true,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "LITE",
@@ -70295,7 +70303,11 @@
         "margen_anterior": 79.5
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "SYY",
