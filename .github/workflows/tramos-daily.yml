@@ -24,7 +24,7 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependencias
-        run: pip install requests pandas numpy yfinance
+        run: pip install requests pandas numpy yfinance matplotlib coloraide
 
       - name: Monitor de tramos
         env:
@@ -59,10 +59,20 @@ jobs:
       # sandbox de Claude tenga que ejecutar código bajado de internet
       # (bloqueado por una restricción de plataforma, ver
       # claude/automatizacion-tramos-percentiles.md).
+      #
+      # FIX 2026-12-10: PYTHONPATH=. -- build_emails_prod.py vive en
+      # scripts/, pero importa "from compute_patrimonio import
+      # valor_hoy_eur", y compute_patrimonio.py vive en la raiz del
+      # repo (se invoca arriba como "python compute_patrimonio.py", sin
+      # prefijo de carpeta). Sin esto, Python solo busca modulos en la
+      # carpeta de scripts/build_emails_prod.py (scripts/), nunca en la
+      # raiz, y el import falla con ModuleNotFoundError. composicion_
+      # cartera.py no necesita esto -- vive en scripts/, junto a
+      # build_emails_prod.py, se resuelve solo.
       - name: Render base del correo (sin noticias ni Puerta 3)
         run: |
           mkdir -p data/email
-          python scripts/build_emails_prod.py --data-dir data --out-dir data/email --weekly
+          PYTHONPATH=. python scripts/build_emails_prod.py --data-dir data --out-dir data/email --weekly
 
       - name: Commit resultado
         run: |
