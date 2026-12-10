@@ -6,7 +6,7 @@ refresh_market_data.py) y data/positions.json (cantidades por posicion,
 mantenido a mano por Mariano -- este script NUNCA escribe en ese fichero,
 solo lo lee). Calcula, en EUR, el valor de mercado y el rendimiento
 ponderado de cada bloque (IA, Equity = DEGIRO preexistente + GBM Mexico
-juntos, y Total = IA + Equity).
+juntos, Pensiones = plan de pensiones DGSFP, y Total = IA + Equity + Pensiones).
 
 Rendimiento ponderado sin necesitar un historico dia a dia: reconstruye
 el valor de cada posicion hace N dias a partir de su chg% (que ya viene
@@ -56,6 +56,20 @@ rendimiento de ese bloque -- nuevos campos "tiene_proxy" (bool) y
 "posiciones_excluidas". Proxy NO es lo mismo que incompleto: una
 posicion en proxy SI tiene un precio utilizable (aproximado), no se
 excluye del calculo ni marca incompleto el bloque.
+
+FIX 2026-12-10 (plan de pensiones DGSFP N2247, ver
+claude/plan-pensiones-naranja-ing.md del proyecto para el contexto
+completo): "Pensiones" ya se calculaba solo como bloque (el bucle
+principal de mas abajo es generico sobre todo lo que haya en
+positions.json), pero "Total" estaba hardcodeado a solo IA + Equity y
+no la incluia. posiciones_total ahora fusiona tambien
+bloques_posiciones.get("Pensiones", {}) -- con .get() y no indexacion
+directa, para que si algun dia se quita ese bloque de positions.json el
+script no reviente, simplemente deje de sumarlo. El precio (VL) de
+N2247 lo escribe refresh_market_data.py via fetch_pension_plan.fetch_vl,
+con chg forzado a {"1D": 0.0, "5D": 0.0} (nunca vacio/ausente, o
+calcular_bloque() marca "incompleto" para siempre y rendimiento_pct de
+Total sale None para siempre -- ver nota en refresh_market_data.py).
 """
 
 import json
@@ -145,7 +159,8 @@ if __name__ == "__main__":
             bloques[nombre_bloque] = calcular_bloque(posiciones_bloque, market, periodo, eur_usd)
 
         posiciones_equity = {**bloques_posiciones["Equity_DEGIRO"], **bloques_posiciones["Equity_GBM"]}
-        posiciones_total = {**bloques_posiciones["IA"], **posiciones_equity}
+        posiciones_pension = bloques_posiciones.get("Pensiones", {})
+        posiciones_total = {**bloques_posiciones["IA"], **posiciones_equity, **posiciones_pension}
 
         equity = calcular_bloque(posiciones_equity, market, periodo, eur_usd)
         total = calcular_bloque(posiciones_total, market, periodo, eur_usd)
