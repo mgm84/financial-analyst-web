@@ -182,7 +182,7 @@ def _bar_html(data: _ComposicionData) -> str:
         label = SUBCARTERA_LABEL.get(sub, sub)
         legend_cells.append(
             f'''      <td style="width:{width_pct}%;text-align:center;font-family:{FONT};vertical-align:top;">
-        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{color};margin-right:5px;"></span><span style="font-size:12px;color:#141413;font-weight:600;">{label}</span></div>
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{color};background-color:{color};margin-right:5px;"></span><span style="font-size:12px;color:#141413;font-weight:600;">{label}</span></div>
         <div style="font-size:13px;color:#141413;margin-top:3px;">{_fmt_eur(eur)}&nbsp;€</div>
         <div style="font-size:12px;color:#666666;">{_fmt_pct(pct)}%</div>
       </td>'''
@@ -252,7 +252,7 @@ def _tabla_html(data: _ComposicionData) -> str:
         trs.append(
             f'    <tr>'
             f'<td style="padding:3px 6px;font-family:{FONT};font-size:12.5px;">'
-            f'<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{inst.color};border:1px solid rgba(0,0,0,.12);margin-right:6px;"></span>'
+            f'<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{inst.color};background-color:{inst.color};border:1px solid rgba(0,0,0,.12);margin-right:6px;"></span>'
             f'{inst.nombre} <span style="color:#a3a097;font-size:10.5px;">· {SUBCARTERA_LABEL.get(inst.subcartera, inst.subcartera)}</span></td>'
             f'<td style="padding:3px 6px;text-align:right;font-family:{FONT};font-size:12.5px;color:#141413;font-variant-numeric:tabular-nums;">{_fmt_eur(inst.eur)}&nbsp;€</td>'
             f'<td style="padding:3px 6px;text-align:right;font-family:{FONT};font-size:12.5px;color:#666;font-variant-numeric:tabular-nums;">{_fmt_pct(inst.pct_total)}%</td>'
