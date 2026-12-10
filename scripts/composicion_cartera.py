@@ -210,6 +210,8 @@ def _pie_image_b64(data: _ComposicionData) -> str:
     por_subcartera: dict[str, list[_Instrumento]] = {s: [] for s in orden_subcartera}
     for inst in sorted(data.instrumentos, key=lambda i: -i.eur):
         por_subcartera[inst.subcartera].append(inst)
+    # dentro de cada subcartera ya estan en orden de insercion == orden de _compute (desc),
+    # pero por si acaso, forzamos orden descendente de nuevo:
     for s in por_subcartera:
         por_subcartera[s].sort(key=lambda i: -i.eur)
 
@@ -261,19 +263,26 @@ def _tabla_html(data: _ComposicionData) -> str:
     return f'  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:10px;">\n{header}{"".join(trs)}  </table>\n'
 
 
-def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, pension: dict) -> str:
+def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, pension: dict, label_periodo: str = "1D") -> str:
     """Genera las 4 cajas de cabecera del correo (Patrimonio total / Capas IA /
     Equity / Plan Pensiones), sustituyendo las 3 cajas actuales.
 
     bloque_total, bloque_ia, bloque_equity: dicts con la MISMA forma que ya usa
-    patrimonio.json en periodos.diario.{Total,bloques.IA,Equity} -- es decir:
-        {"valor_eur": float, "rendimiento_pct": float,
-         "tiene_proxy": bool, "posiciones_proxy": list[str]}
+    patrimonio.json en periodos.{diario,semanal}.{Total,bloques.IA,Equity} --
+    es decir: {"valor_eur": float, "rendimiento_pct": float, "incompleto": bool,
+    "posiciones_excluidas": list, "tiene_proxy": bool, "posiciones_proxy": list[str]}
     Pasa literalmente esos sub-dicts del patrimonio.json del día, sin transformarlos.
 
     pension: {"valor_eur": float, "fecha_vl": "dd/mm/aaaa", "fuente": "quefondos.com"}
-    (lo que devuelve fetch_pension_plan.valor_posicion(...) encaja aqui casi tal
-    cual, solo renombrando "valor_eur"/"fecha_vl"/"fuente").
+    (construir desde patrimonio["periodos"][periodo]["bloques"]["Pensiones"]["valor_eur"]
+    + market_data["market"]["N2247"]["fecha"] -- ver build_emails_prod.py).
+
+    label_periodo: "1D" para el correo diario, "5D" para el semanal -- MISMO
+    parametro que ya recibe kpi_cards() en build_emails_prod.py, por la misma
+    razon: esta funcion se llama desde los dos correos y el texto junto al %
+    tiene que coincidir con el periodo real que se esta mostrando (bug
+    corregido 2026-12-10: la version anterior escribia "% 1D" siempre, aunque
+    se la llamase para el correo semanal).
 
     IMPORTANTE -- antes de desplegar esto, revisa que el "rendimiento_pct" de
     bloque_total ya compare el patrimonio total de HOY (con pension incluida)
@@ -282,11 +291,11 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
     IA+Equity de hoy contra el total de ayer sin pension, el primer día que
     actives esto el % saldría mal.
 
-    La caja de Pensión deliberadamente NO lleva un "% 1D" coloreado: el VL llega
-    con retraso de días, así que no hay un "ayer" comparable -- en su lugar se
-    muestra la fecha del VL usado. Si en el futuro quieres un % real, hay que
-    persistir el último VL conocido entre ejecuciones del Action y comparar
-    contra ese (nunca contra "ayer" sin más)."""
+    La caja de Pensión deliberadamente NO lleva un "% {label_periodo}" coloreado:
+    el VL llega con retraso de días, así que no hay un "ayer" comparable -- en
+    su lugar se muestra la fecha del VL usado. Si en el futuro quieres un %
+    real, hay que persistir el último VL conocido entre ejecuciones del Action
+    y comparar contra ese (nunca contra "ayer" sin más)."""
 
     def _proxy_line(bloque: dict) -> str:
         if bloque.get("tiene_proxy"):
@@ -298,7 +307,7 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
         pct = bloque["rendimiento_pct"]
         color = "#1a7a3c" if pct >= 0 else "#b3261e"
         signo = "+" if pct >= 0 else "−"
-        return f'<div style="font-size:14px;font-weight:600;color:{color};margin-top:2px;">{signo}{_fmt_pct(abs(pct))}% 1D</div>'
+        return f'<div style="font-size:14px;font-weight:600;color:{color};margin-top:2px;">{signo}{_fmt_pct(abs(pct))}% {label_periodo}</div>'
 
     box_total = f'''      <td style="padding:14px 18px;background:#faf9f5;border:1px solid #e8e5db;border-radius:8px;font-family:{FONT};" width="25%">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8a8677;margin-bottom:6px;">Patrimonio total</div>
@@ -378,6 +387,6 @@ if __name__ == "__main__":
     bloque_equity = {"valor_eur": 138109.30, "rendimiento_pct": 0.35, "tiene_proxy": True, "posiciones_proxy": ["EQQQ", "VUSA"]}
     pension = {"valor_eur": 17917.52, "fecha_vl": "07/12/2026", "fuente": "quefondos.com"}
 
-    kpi_html = build_kpi_header(bloque_total, bloque_ia, bloque_equity, pension)
+    kpi_html = build_kpi_header(bloque_total, bloque_ia, bloque_equity, pension, label_periodo="1D")
     comp_html = build_composicion_section(patrimonio_ejemplo, nombres_ejemplo)
     print(f"<!DOCTYPE html><html><body style='max-width:640px;margin:0 auto;padding:20px;'>{kpi_html}{comp_html}</body></html>")
