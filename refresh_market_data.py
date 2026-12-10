@@ -129,6 +129,30 @@ Cada ticker que use proxy lleva "proxy": true, "proxy_de": <ticker US>,
 "tickers_fallidos" (si tiene precio, aunque sea proxy, no ha fallado) --
 se anade a la nueva lista raiz "proxies_usados" en su lugar, para que sea
 facil detectarlo sin recorrer todos los tickers.
+
+AÑADIDO 2026-12-10 (plan de pensiones DGSFP N2247, ver
+claude/plan-pensiones-naranja-ing.md del proyecto para el contexto
+completo): N2247 no es un ticker de mercado (ni FMP ni yfinance lo
+cubren -- es un plan de pensiones español, identificado por su codigo
+de registro DGSFP, no por ISIN). Se resuelve en un tercer bloque
+separado, via scraping de quefondos.com (ver fetch_pension_plan.py),
+y se escribe en "market" con la MISMA forma que el resto de tickers
+para que compute_patrimonio.py lo trate sin cambios especiales.
+
+OJO -- "chg" se fuerza a {"1D": 0.0, "5D": 0.0}, nunca {} ni ausente:
+compute_patrimonio.py::calcular_bloque() marca "incompleto": true en
+cuanto chg.get(periodo) es None, y con incompleto=true nunca calcula
+rendimiento_pct (queda None para siempre, no solo el primer dia). 0.0
+es una asuncion (no una medicion: no sabemos si el VL subio o bajo desde
+ayer), pero es la unica que no rompe el calculo ponderado de Total. La
+caja de Pensión en el correo (build_kpi_header en composicion_cartera.py)
+no muestra este "1D" de todas formas -- muestra la fecha del VL en su
+lugar, precisamente porque no es un dato fiable.
+
+Si fetch_vl falla (ok=False), simplemente NO se añade la entrada a
+"market" -- igual que un ticker FMP/yfinance que falla, se añade a
+"tickers_fallidos" y calcular_bloque() la trata como "excluida" /
+"incompleto", nunca se inventa un valor ni se repite el de ayer.
 """
 
 import os
@@ -139,6 +163,8 @@ from pathlib import Path
 import requests
 import pandas as pd
 import yfinance as yf
+
+from fetch_pension_plan import fetch_vl
 
 API_KEY = os.environ["FMP_API_KEY"]
 
@@ -171,6 +197,10 @@ PROXY_TICKERS = {
     "EQQQ": "QQQ",   # Invesco EQQQ (Nasdaq-100 UCITS) -> Invesco QQQ (Nasdaq-100, US)
     "VUSA": "VOO",   # Vanguard S&P 500 UCITS -> Vanguard S&P 500 (US)
 }
+
+# Planes de pensiones españoles (codigo DGSFP, NO ticker de mercado) --
+# ver nota "AÑADIDO 2026-12-10" en la cabecera y fetch_pension_plan.py.
+PENSIONES_DGSFP = ["N2247"]
 
 OUT_PATH = Path("data/market_data.json")
 
@@ -452,6 +482,25 @@ if __name__ == "__main__":
         proxies_usados.append(nombre)
         print(f"  {nombre}: usando proxy {proxy_t} (retorno {retorno * 100:.2f}% desde "
               f"{fecha_base} sobre precio base {precio_base:,.2f}) -> {price_eur:,.2f} EUR  1D={chg['1D']}%")
+
+    # --- Planes de pensiones (DGSFP, via quefondos.com) -- ver nota
+    # "AÑADIDO 2026-12-10" en la cabecera del fichero. No son tickers de
+    # mercado: no tienen historico, high52 ni variacion real por periodo
+    # -- chg se fuerza a 0.0 en 1D/5D para no romper el calculo ponderado
+    # de compute_patrimonio.py (ver esa nota, es importante, no poner {}).
+    for codigo in PENSIONES_DGSFP:
+        r = fetch_vl(codigo)
+        if r.ok:
+            resultado[codigo] = {
+                "price": r.vl,
+                "currency": "EUR",
+                "chg": {"1D": 0.0, "5D": 0.0},
+                "fecha": r.fecha,  # formato dd/mm/aaaa (quefondos.com), no aaaa-mm-dd como el resto -- solo se usa para mostrar, no se compara/parsea en ningun otro sitio del pipeline
+            }
+            print(f"  {codigo}: ok  {r.vl:,.6f} EUR  (VL a {r.fecha}, quefondos.com)")
+        else:
+            fallos.append(codigo)
+            print(f"  {codigo}: FALLO -> {r.error}")
 
     if fecha_cierre_us is None:
         # Ningun ticker US respondio bien (dia muy malo) -- como ultimo recurso,
