@@ -162,6 +162,12 @@ def _compute(patrimonio: dict[str, dict[str, float]], nombres: dict[str, str] | 
     return _ComposicionData(total=total, subcarteras=subcarteras_desc, instrumentos=instrumentos_global_desc)
 
 
+# FIX 2026-12-11: los cuadraditos de color (leyenda de la barra y tabla por
+# instrumento) eran <span> vacíos con background/width/height. Gmail descarta
+# el background fuera de celdas <td> (misma lección que la v5->v6 de los <h2>)
+# y Outlook de escritorio ignora width/height en <span>: resultado, cuadrados
+# vacíos o invisibles. Ahora son el carácter ■ (U+25A0) coloreado con `color:`,
+# la propiedad de estilo más fiable en clientes de correo.
 def _bar_html(data: _ComposicionData) -> str:
     cells = []
     n = len(data.subcarteras)
@@ -182,7 +188,7 @@ def _bar_html(data: _ComposicionData) -> str:
         label = SUBCARTERA_LABEL.get(sub, sub)
         legend_cells.append(
             f'''      <td style="width:{width_pct}%;text-align:center;font-family:{FONT};vertical-align:top;">
-        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{color};background-color:{color};margin-right:5px;"></span><span style="font-size:12px;color:#141413;font-weight:600;">{label}</span></div>
+        <div><span style="color:{color};font-size:14px;line-height:12px;margin-right:4px;">&#9632;</span><span style="font-size:12px;color:#141413;font-weight:600;">{label}</span></div>
         <div style="font-size:13px;color:#141413;margin-top:3px;">{_fmt_eur(eur)}&nbsp;€</div>
         <div style="font-size:12px;color:#666666;">{_fmt_pct(pct)}%</div>
       </td>'''
@@ -252,7 +258,7 @@ def _tabla_html(data: _ComposicionData) -> str:
         trs.append(
             f'    <tr>'
             f'<td style="padding:3px 6px;font-family:{FONT};font-size:12.5px;">'
-            f'<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{inst.color};background-color:{inst.color};border:1px solid rgba(0,0,0,.12);margin-right:6px;"></span>'
+            f'<span style="color:{inst.color};font-size:13px;line-height:12px;margin-right:5px;">&#9632;</span>'
             f'{inst.nombre} <span style="color:#a3a097;font-size:10.5px;">· {SUBCARTERA_LABEL.get(inst.subcartera, inst.subcartera)}</span></td>'
             f'<td style="padding:3px 6px;text-align:right;font-family:{FONT};font-size:12.5px;color:#141413;font-variant-numeric:tabular-nums;">{_fmt_eur(inst.eur)}&nbsp;€</td>'
             f'<td style="padding:3px 6px;text-align:right;font-family:{FONT};font-size:12.5px;color:#666;font-variant-numeric:tabular-nums;">{_fmt_pct(inst.pct_total)}%</td>'
