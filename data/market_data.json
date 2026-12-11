@@ -1,7 +1,7 @@
 {
-  "generado_en_utc": "2026-12-11T08:10:39.795592+00:00",
+  "generado_en_utc": "2026-12-11T11:25:05.002815+00:00",
   "fecha_cierre": "2026-12-10",
-  "eur_usd": 1.08178,
+  "eur_usd": 1.08265,
   "tickers_fallidos": [],
   "proxies_usados": [
     "EQQQ",
@@ -249,44 +249,44 @@
       "fecha": "2026-12-10"
     },
     "EQQQ": {
-      "price": 590.4952737065158,
+      "price": 587.0,
       "currency": "EUR",
       "chg": {
-        "1D": -2.06,
-        "5D": -3.25,
-        "1M": -5.75,
-        "3M": -4.85,
-        "6M": -5.76,
-        "YTD": 11.29,
-        "1Y": 11.35
+        "1D": -1.58,
+        "5D": -3.82,
+        "1M": -6.3,
+        "3M": -5.41,
+        "6M": -6.32,
+        "YTD": 10.63,
+        "1Y": 10.69
       },
       "high52": 679.8,
       "fecha": "2026-12-11",
       "proxy": true,
       "proxy_de": "QQQ",
-      "proxy_precio_base": 602.9000244140625,
-      "proxy_fecha_base": "2026-12-09",
-      "proxy_retorno_aplicado_pct": -2.06
+      "proxy_precio_base": 587.0,
+      "proxy_fecha_base": "2026-12-11",
+      "proxy_retorno_aplicado_pct": 0.0
     },
     "VUSA": {
-      "price": 124.48147957668971,
+      "price": 123.58599853515625,
       "currency": "EUR",
       "chg": {
-        "1D": -1.73,
-        "5D": -2.94,
-        "1M": -4.28,
-        "3M": -0.79,
-        "6M": 2.11,
-        "YTD": 12.08,
-        "1Y": 12.23
+        "1D": -1.52,
+        "5D": -3.63,
+        "1M": -4.97,
+        "3M": -1.51,
+        "6M": 1.38,
+        "YTD": 11.28,
+        "1Y": 11.42
       },
       "high52": 132.52,
       "fecha": "2026-12-11",
       "proxy": true,
       "proxy_de": "VOO",
-      "proxy_precio_base": 126.6760025024414,
-      "proxy_fecha_base": "2026-12-09",
-      "proxy_retorno_aplicado_pct": -1.73
+      "proxy_precio_base": 123.58599853515625,
+      "proxy_fecha_base": "2026-12-11",
+      "proxy_retorno_aplicado_pct": 0.0
     },
     "N2247": {
       "price": 158.052875,
