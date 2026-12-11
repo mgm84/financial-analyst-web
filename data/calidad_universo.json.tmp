@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-10T10:39:36.462792+00:00",
+  "generado_en_utc": "2026-12-11T11:44:25.750186+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -1051,7 +1051,11 @@
         "margen_anterior": 87.9
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": true,
+      "pasa_consistencia": true,
+      "supera_filtro_calidad": true
     },
     {
       "ticker": "AMD",
@@ -11786,7 +11790,11 @@
         "margen_anterior": 65.6
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": true
+      "solapa_cartera_ia": true,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "BR",
@@ -16925,18 +16933,14 @@
       "subindustria": "Communications Equipment",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-01",
-      "mediana_rentabilidad_8a": 0.104,
-      "pct_trimestres_sostenido": 0.28,
-      "deuda_neta_ebitda": -2.29,
+      "ultima_fecha_reporte": "2026-10-31",
+      "mediana_rentabilidad_8a": 0.112,
+      "pct_trimestres_sostenido": 0.31,
+      "deuda_neta_ebitda": 0.79,
       "variacion_2020": 0.32,
       "variacion_2022": -0.37,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 0.7613
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 0.8834
@@ -16954,7 +16958,7 @@
           "denominador": 1.4425
         },
         {
-          "fecha": "2018-10-31",
+          "fecha": "2018-11-03",
           "denominador": 1.0247
         },
         {
@@ -16962,19 +16966,19 @@
           "denominador": 0.7723
         },
         {
-          "fecha": "2019-04-30",
+          "fecha": "2019-05-04",
           "denominador": 1.1067
         },
         {
-          "fecha": "2019-07-31",
+          "fecha": "2019-08-03",
           "denominador": 1.1105
         },
         {
-          "fecha": "2019-10-31",
+          "fecha": "2019-11-02",
           "denominador": 2.2384
         },
         {
-          "fecha": "2020-01-31",
+          "fecha": "2020-02-01",
           "denominador": 2.5232
         },
         {
@@ -17002,7 +17006,7 @@
           "denominador": 2.459
         },
         {
-          "fecha": "2021-10-31",
+          "fecha": "2021-10-30",
           "denominador": 2.9491
         },
         {
@@ -17018,7 +17022,7 @@
           "denominador": 0.1494
         },
         {
-          "fecha": "2022-10-31",
+          "fecha": "2022-10-29",
           "denominador": -1.7341
         },
         {
@@ -17034,24 +17038,24 @@
           "denominador": -0.9933
         },
         {
-          "fecha": "2023-10-31",
+          "fecha": "2023-10-28",
           "denominador": 0.4201
         },
         {
           "fecha": "2024-01-27",
-          "denominador": 4.1473
+          "denominador": 4.1638
         },
         {
           "fecha": "2024-04-27",
-          "denominador": 3.0673
+          "denominador": 3.0839
         },
         {
           "fecha": "2024-07-27",
-          "denominador": 1.9415
+          "denominador": 1.958
         },
         {
           "fecha": "2024-11-02",
-          "denominador": 2.5714
+          "denominador": 2.5879
         },
         {
           "fecha": "2025-02-01",
@@ -17063,7 +17067,7 @@
         },
         {
           "fecha": "2025-08-02",
-          "denominador": 4.8501
+          "denominador": 4.1901
         },
         {
           "fecha": "2025-11-01",
@@ -17079,21 +17083,21 @@
         },
         {
           "fecha": "2026-08-01",
-          "denominador": 4.9257
+          "denominador": 5.5791
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 4.6825
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 11.7,
-        "crecimiento_anterior_3a": 2.9,
-        "margen_reciente": 43.0,
-        "margen_anterior": 44.9
+        "crecimiento_reciente_3a": 13.0,
+        "crecimiento_anterior_3a": 4.7,
+        "margen_reciente": 42.8,
+        "margen_anterior": 44.5
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": true,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": true
     },
     {
       "ticker": "CI",
@@ -21512,18 +21516,14 @@
       "subindustria": "Consumer Staples Merchandise Retail",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-30",
-      "mediana_rentabilidad_8a": 0.324,
+      "ultima_fecha_reporte": "2026-11-22",
+      "mediana_rentabilidad_8a": 0.327,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": -1.16,
+      "deuda_neta_ebitda": -0.99,
       "variacion_2020": -0.12,
       "variacion_2022": 0.02,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 9.5671
-        },
         {
           "fecha": "2017-11-26",
           "denominador": 7.4492
@@ -21537,7 +21537,7 @@
           "denominador": 7.6112
         },
         {
-          "fecha": "2018-08-31",
+          "fecha": "2018-09-02",
           "denominador": 6.3292
         },
         {
@@ -21553,7 +21553,7 @@
           "denominador": 5.8106
         },
         {
-          "fecha": "2019-08-31",
+          "fecha": "2019-09-01",
           "denominador": 7.5631
         },
         {
@@ -21569,7 +21569,7 @@
           "denominador": 8.888
         },
         {
-          "fecha": "2020-08-31",
+          "fecha": "2020-08-30",
           "denominador": 13.6179
         },
         {
@@ -21585,7 +21585,7 @@
           "denominador": 15.5676
         },
         {
-          "fecha": "2021-08-31",
+          "fecha": "2021-08-29",
           "denominador": 12.0844
         },
         {
@@ -21601,7 +21601,7 @@
           "denominador": 9.2158
         },
         {
-          "fecha": "2022-08-31",
+          "fecha": "2022-08-28",
           "denominador": 7.8735
         },
         {
@@ -21617,7 +21617,7 @@
           "denominador": 13.1042
         },
         {
-          "fecha": "2023-08-31",
+          "fecha": "2023-09-03",
           "denominador": 15.1762
         },
         {
@@ -21666,21 +21666,21 @@
         },
         {
           "fecha": "2026-08-30",
+          "denominador": 21.1313
+        },
+        {
+          "fecha": "2026-11-22",
           "denominador": Infinity
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 7.2,
-        "crecimiento_anterior_3a": 13.8,
-        "margen_reciente": 14.0,
+        "crecimiento_reciente_3a": 7.6,
+        "crecimiento_anterior_3a": 13.4,
+        "margen_reciente": 11.7,
         "margen_anterior": 12.4
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "CRH",
