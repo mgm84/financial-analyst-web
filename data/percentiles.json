@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-13T09:44:02.701609+00:00",
+  "generado_en_utc": "2026-12-14T10:02:43.965998+00:00",
   "avisos_conversion_faltante": [],
   "monedas_reportadas": {
     "ASML": "EUR",
@@ -27,7 +27,7 @@
       "ticker": "ASML",
       "peso_pct": 16,
       "metrica": "PER",
-      "hoy": 34.6,
+      "hoy": 34.7,
       "mediana": 39.8,
       "min": 28.0,
       "max": 57.0,
@@ -39,7 +39,7 @@
       "ticker": "ASML",
       "peso_pct": 16,
       "metrica": "EV/EBITDA",
-      "hoy": 28.1,
+      "hoy": 28.2,
       "mediana": 30.4,
       "min": 20.8,
       "max": 43.6,
@@ -147,7 +147,7 @@
       "ticker": "TSM",
       "peso_pct": 15,
       "metrica": "EV/EBITDA",
-      "hoy": 2.4,
+      "hoy": 2.5,
       "mediana": 2.6,
       "min": 1.2,
       "max": 4.1,
