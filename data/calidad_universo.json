@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-14T10:09:04.944839+00:00",
+  "generado_en_utc": "2026-12-15T16:11:06.868921+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -58489,18 +58489,14 @@
       "subindustria": "Application Software",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.14,
-      "pct_trimestres_sostenido": 0.47,
-      "deuda_neta_ebitda": 3.48,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.138,
+      "pct_trimestres_sostenido": 0.44,
+      "deuda_neta_ebitda": 3.55,
       "variacion_2020": 0.03,
       "variacion_2022": -0.43,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 2.9436
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 2.9288
@@ -58635,7 +58631,7 @@
         },
         {
           "fecha": "2026-02-28",
-          "denominador": -8.4887
+          "denominador": -8.4945
         },
         {
           "fecha": "2026-05-31",
@@ -58644,13 +58640,17 @@
         {
           "fecha": "2026-08-31",
           "denominador": -9.5733
+        },
+        {
+          "fecha": "2026-11-30",
+          "denominador": -13.9622
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 10.7,
-        "crecimiento_anterior_3a": 7.5,
-        "margen_reciente": 68.3,
-        "margen_anterior": 76.7
+        "crecimiento_reciente_3a": 12.0,
+        "crecimiento_anterior_3a": 8.5,
+        "margen_reciente": 70.7,
+        "margen_anterior": 76.0
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
