@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-15T16:11:06.813683+00:00",
+  "generado_en_utc": "2026-12-16T10:01:16.441355+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -55663,18 +55663,14 @@
       "subindustria": "Industrial Machinery & Supplies & Components",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-07-31",
+      "ultima_fecha_reporte": "2026-10-31",
       "mediana_rentabilidad_8a": 0.124,
       "pct_trimestres_sostenido": 0.19,
-      "deuda_neta_ebitda": 1.79,
+      "deuda_neta_ebitda": 1.71,
       "variacion_2020": -0.09,
       "variacion_2022": 0.4,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-07-31",
-          "denominador": 4.9416
-        },
         {
           "fecha": "2017-10-31",
           "denominador": 4.7703
@@ -55818,20 +55814,20 @@
         {
           "fecha": "2026-07-31",
           "denominador": 13.0025
+        },
+        {
+          "fecha": "2026-10-31",
+          "denominador": 13.7243
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 3.5,
-        "crecimiento_anterior_3a": 6.2,
-        "margen_reciente": 55.0,
+        "crecimiento_reciente_3a": 4.3,
+        "crecimiento_anterior_3a": 6.6,
+        "margen_reciente": 55.1,
         "margen_anterior": 55.1
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "NSC",
@@ -58653,7 +58649,11 @@
         "margen_anterior": 76.0
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "OTIS",
