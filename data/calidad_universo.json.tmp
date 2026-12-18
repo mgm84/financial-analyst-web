@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-17T02:44:04.662941+00:00",
+  "generado_en_utc": "2026-12-18T01:43:32.484830+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -711,18 +711,14 @@
       "subindustria": "IT Consulting & Other Services",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.359,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.346,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": -0.15,
+      "deuda_neta_ebitda": 0.52,
       "variacion_2020": -0.27,
       "variacion_2022": -0.09,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 6.7698
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 6.5943
@@ -866,20 +862,20 @@
         {
           "fecha": "2026-08-31",
           "denominador": 19.1986
+        },
+        {
+          "fecha": "2026-11-30",
+          "denominador": 18.1129
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 4.7,
-        "crecimiento_anterior_3a": 12.9,
-        "margen_reciente": 32.2,
+        "crecimiento_reciente_3a": 4.9,
+        "crecimiento_anterior_3a": 13.0,
+        "margen_reciente": 32.1,
         "margen_anterior": 32.2
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "ADBE",
@@ -17312,18 +17308,14 @@
       "subindustria": "Diversified Support Services",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.198,
-      "pct_trimestres_sostenido": 0.84,
-      "deuda_neta_ebitda": 0.77,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.2,
+      "pct_trimestres_sostenido": 0.88,
+      "deuda_neta_ebitda": 0.86,
       "variacion_2020": 0.06,
       "variacion_2022": 0.09,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 1.3899
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 1.3444
@@ -17458,7 +17450,7 @@
         },
         {
           "fecha": "2026-02-28",
-          "denominador": 4.3978
+          "denominador": 4.4209
         },
         {
           "fecha": "2026-05-31",
@@ -17467,20 +17459,20 @@
         {
           "fecha": "2026-08-31",
           "denominador": 5.0297
+        },
+        {
+          "fecha": "2026-11-30",
+          "denominador": 5.0467
         }
       ],
       "trayectoria_negocio": {
         "crecimiento_reciente_3a": 8.7,
-        "crecimiento_anterior_3a": 7.0,
-        "margen_reciente": 49.8,
-        "margen_anterior": 46.8
+        "crecimiento_anterior_3a": 8.1,
+        "margen_reciente": 50.1,
+        "margen_anterior": 47.0
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "CSCO",
@@ -30953,18 +30945,14 @@
       "subindustria": "Financial Exchanges & Data",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.171,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.168,
       "pct_trimestres_sostenido": 0.91,
       "deuda_neta_ebitda": NaN,
       "variacion_2020": -0.17,
       "variacion_2022": -0.49,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 7.2214
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 7.5685
@@ -31087,7 +31075,7 @@
         },
         {
           "fecha": "2025-05-31",
-          "denominador": 14.9913
+          "denominador": 15.0355
         },
         {
           "fecha": "2025-08-31",
@@ -31103,25 +31091,25 @@
         },
         {
           "fecha": "2026-05-31",
-          "denominador": 19.1657
+          "denominador": 19.5714
         },
         {
           "fecha": "2026-08-31",
           "denominador": 19.8887
+        },
+        {
+          "fecha": "2026-11-30",
+          "denominador": 20.5382
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 6.3,
-        "crecimiento_anterior_3a": 11.2,
-        "margen_reciente": 52.5,
-        "margen_anterior": 52.2
+        "crecimiento_reciente_3a": 5.9,
+        "crecimiento_anterior_3a": 11.7,
+        "margen_reciente": 54.7,
+        "margen_anterior": 52.4
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "FICO",
@@ -35585,28 +35573,28 @@
       "subindustria": "Packaged Foods & Meats",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-30",
-      "mediana_rentabilidad_8a": 0.116,
+      "ultima_fecha_reporte": "2026-11-29",
+      "mediana_rentabilidad_8a": 0.114,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 4.18,
+      "deuda_neta_ebitda": NaN,
       "variacion_2020": 0.24,
       "variacion_2022": 0.1,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
         {
           "fecha": "2017-08-27",
-          "denominador": 3.3841
+          "denominador": 3.3532
         },
         {
           "fecha": "2017-11-26",
-          "denominador": 3.9214
+          "denominador": 3.8942
         },
         {
           "fecha": "2018-02-25",
           "denominador": 3.9176
         },
         {
-          "fecha": "2018-05-31",
+          "fecha": "2018-05-27",
           "denominador": 3.7377
         },
         {
@@ -35619,10 +35607,10 @@
         },
         {
           "fecha": "2019-02-24",
-          "denominador": 3.5411
+          "denominador": 3.544
         },
         {
-          "fecha": "2019-05-31",
+          "fecha": "2019-05-26",
           "denominador": 3.7246
         },
         {
@@ -35654,7 +35642,7 @@
           "denominador": 5.1445
         },
         {
-          "fecha": "2021-05-31",
+          "fecha": "2021-05-30",
           "denominador": 3.9715
         },
         {
@@ -35670,7 +35658,7 @@
           "denominador": 4.0307
         },
         {
-          "fecha": "2022-05-31",
+          "fecha": "2022-05-29",
           "denominador": 4.4995
         },
         {
@@ -35686,7 +35674,7 @@
           "denominador": 4.2497
         },
         {
-          "fecha": "2023-05-31",
+          "fecha": "2023-05-28",
           "denominador": 3.4952
         },
         {
@@ -35727,11 +35715,11 @@
         },
         {
           "fecha": "2025-11-23",
-          "denominador": 3.2859
+          "denominador": 3.3698
         },
         {
           "fecha": "2026-02-22",
-          "denominador": 3.0417
+          "denominador": 3.0501
         },
         {
           "fecha": "2026-05-31",
@@ -35743,17 +35731,13 @@
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": -2.5,
-        "crecimiento_anterior_3a": 4.9,
-        "margen_reciente": 34.1,
-        "margen_anterior": 33.9
+        "crecimiento_reciente_3a": -3.1,
+        "crecimiento_anterior_3a": 4.5,
+        "margen_reciente": 31.3,
+        "margen_anterior": 33.7
       },
-      "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": false,
-      "pasa_rentabilidad": false,
-      "pasa_consistencia": false,
-      "supera_filtro_calidad": false
+      "deterioro_doble": true,
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "GM",
@@ -43297,7 +43281,11 @@
         "margen_anterior": 8.2
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": true,
+      "pasa_consistencia": true,
+      "supera_filtro_calidad": true
     },
     {
       "ticker": "JKHY",
@@ -47117,7 +47105,11 @@
         "margen_anterior": 20.1
       },
       "deterioro_doble": true,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "LII",
@@ -55303,18 +55295,14 @@
       "subindustria": "Apparel, Accessories & Luxury Goods",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.279,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.278,
       "pct_trimestres_sostenido": 0.91,
       "deuda_neta_ebitda": NaN,
       "variacion_2020": -0.47,
       "variacion_2022": -0.23,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-05-31",
-          "denominador": 1.5102
-        },
         {
           "fecha": "2017-08-31",
           "denominador": 1.4288
@@ -55437,7 +55425,7 @@
         },
         {
           "fecha": "2025-02-28",
-          "denominador": 3.562
+          "denominador": 3.5871
         },
         {
           "fecha": "2025-05-31",
@@ -55458,20 +55446,20 @@
         {
           "fecha": "2026-05-31",
           "denominador": 1.4728
+        },
+        {
+          "fecha": "2026-08-31",
+          "denominador": 1.4183
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": -2.8,
-        "crecimiento_anterior_3a": 9.4,
-        "margen_reciente": 43.3,
-        "margen_anterior": 44.7
+        "crecimiento_reciente_3a": -3.6,
+        "crecimiento_anterior_3a": 10.3,
+        "margen_reciente": 43.0,
+        "margen_anterior": 44.9
       },
       "deterioro_doble": true,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": false,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": false
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "NI",
