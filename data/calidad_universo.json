@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-18T01:43:32.543154+00:00",
+  "generado_en_utc": "2026-12-19T01:34:55.290190+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -13762,10 +13762,10 @@
       "subindustria": "Hotels, Resorts & Cruise Lines",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
+      "ultima_fecha_reporte": "2026-11-30",
       "mediana_rentabilidad_8a": 0.047,
       "pct_trimestres_sostenido": 0.0,
-      "deuda_neta_ebitda": 3.28,
+      "deuda_neta_ebitda": NaN,
       "variacion_2020": -2.32,
       "variacion_2022": -0.11,
       "metrica_valoracion": "P/FCF",
@@ -13920,10 +13920,10 @@
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 21.1,
-        "crecimiento_anterior_3a": 545.9,
-        "margen_reciente": 36.1,
-        "margen_anterior": -448.8
+        "crecimiento_reciente_3a": 15.0,
+        "crecimiento_anterior_3a": 558.4,
+        "margen_reciente": 37.1,
+        "margen_anterior": -280.5
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
@@ -22727,18 +22727,14 @@
       "subindustria": "Restaurants",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-30",
+      "ultima_fecha_reporte": "2026-11-29",
       "mediana_rentabilidad_8a": 0.127,
-      "pct_trimestres_sostenido": 0.09,
-      "deuda_neta_ebitda": 3.0,
+      "pct_trimestres_sostenido": 0.06,
+      "deuda_neta_ebitda": 2.91,
       "variacion_2020": -1.02,
       "variacion_2022": 0.56,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-27",
-          "denominador": 4.4022
-        },
         {
           "fecha": "2017-11-26",
           "denominador": 4.4024
@@ -22748,7 +22744,7 @@
           "denominador": 4.4232
         },
         {
-          "fecha": "2018-05-31",
+          "fecha": "2018-05-27",
           "denominador": 4.6797
         },
         {
@@ -22764,7 +22760,7 @@
           "denominador": 5.6304
         },
         {
-          "fecha": "2019-05-31",
+          "fecha": "2019-05-26",
           "denominador": 6.2738
         },
         {
@@ -22796,7 +22792,7 @@
           "denominador": 1.972
         },
         {
-          "fecha": "2021-05-31",
+          "fecha": "2021-05-30",
           "denominador": 6.9902
         },
         {
@@ -22812,7 +22808,7 @@
           "denominador": 7.72
         },
         {
-          "fecha": "2022-05-31",
+          "fecha": "2022-05-29",
           "denominador": 6.8247
         },
         {
@@ -22828,7 +22824,7 @@
           "denominador": 7.6335
         },
         {
-          "fecha": "2023-05-31",
+          "fecha": "2023-05-28",
           "denominador": 7.7543
         },
         {
@@ -22869,26 +22865,30 @@
         },
         {
           "fecha": "2025-11-23",
-          "denominador": 11.647
+          "denominador": 8.431
         },
         {
           "fecha": "2026-02-22",
-          "denominador": 13.4139
+          "denominador": 10.1979
         },
         {
           "fecha": "2026-05-31",
-          "denominador": 9.7144
+          "denominador": 6.4566
         },
         {
           "fecha": "2026-08-30",
-          "denominador": 10.7972
+          "denominador": 5.9563
+        },
+        {
+          "fecha": "2026-11-29",
+          "denominador": 11.2474
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 7.7,
-        "crecimiento_anterior_3a": 10.9,
-        "margen_reciente": 41.1,
-        "margen_anterior": 20.4
+        "crecimiento_reciente_3a": 7.5,
+        "crecimiento_anterior_3a": 13.6,
+        "margen_reciente": 29.6,
+        "margen_anterior": 20.5
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": false,
@@ -51948,18 +51948,14 @@
       "subindustria": "Semiconductors",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-09-03",
+      "ultima_fecha_reporte": "2026-12-03",
       "mediana_rentabilidad_8a": 0.096,
       "pct_trimestres_sostenido": 0.34,
-      "deuda_neta_ebitda": -0.36,
+      "deuda_neta_ebitda": -0.41,
       "variacion_2020": -0.72,
       "variacion_2022": 0.65,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 2.4431
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 3.7527
@@ -52086,7 +52082,7 @@
         },
         {
           "fecha": "2025-08-28",
-          "denominador": 1.4827
+          "denominador": 1.4748
         },
         {
           "fecha": "2025-11-27",
@@ -52102,14 +52098,18 @@
         },
         {
           "fecha": "2026-09-03",
-          "denominador": 46.1273
+          "denominador": 51.4063
+        },
+        {
+          "fecha": "2026-12-03",
+          "denominador": 100.2653
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 69.2,
-        "crecimiento_anterior_3a": 4.9,
-        "margen_reciente": 44.9,
-        "margen_anterior": 23.9
+        "crecimiento_reciente_3a": 100.3,
+        "crecimiento_anterior_3a": 1.0,
+        "margen_reciente": 52.2,
+        "margen_anterior": 21.3
       },
       "deterioro_doble": false,
       "solapa_cartera_ia": true,
