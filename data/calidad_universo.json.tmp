@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-19T01:34:55.232898+00:00",
+  "generado_en_utc": "2026-12-20T01:19:10.959428+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -13926,7 +13926,11 @@
         "margen_anterior": -280.5
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "CARR",
@@ -22887,7 +22891,11 @@
         "margen_anterior": 20.5
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": false,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "DDOG",
@@ -52104,7 +52112,11 @@
         "margen_anterior": 21.3
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": true
+      "solapa_cartera_ia": true,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": false,
+      "pasa_consistencia": false,
+      "supera_filtro_calidad": false
     },
     {
       "ticker": "MSFT",
