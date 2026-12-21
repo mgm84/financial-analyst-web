@@ -153,6 +153,28 @@ Si fetch_vl falla (ok=False), simplemente NO se añade la entrada a
 "market" -- igual que un ticker FMP/yfinance que falla, se añade a
 "tickers_fallidos" y calcular_bloque() la trata como "excluida" /
 "incompleto", nunca se inventa un valor ni se repite el de ayer.
+
+FIX 2026-12-21 (detectado por Mariano en el correo diario -- EQQQ mostraba
+669,54 EUR cuando el cierre real del dia era 633,20 EUR): el precio de
+los EU_TICKERS, cuando "fresco" daba True, salia de quote_yf(), que usaba
+yf.Ticker(simbolo).fast_info["last_price"] -- una llamada a Yahoo
+COMPLETAMENTE SEPARADA de la serie historica (historical_close_series_yf)
+que se usa para decidir si el dato es "fresco". fast_info es conocido por
+devolver un precio cacheado/obsoleto para ETPs de poco volumen como estos
+(ver nota EU_TICKERS mas arriba), sin ninguna garantia de estar
+sincronizado con la fecha de la serie historica: la fecha pasaba la
+validacion de "fresco", pero el precio adjunto a esa fecha podia venir de
+otro momento completamente distinto (en el caso detectado, un nivel
+cercano al maximo de octubre). La ironia es que la rama proxy (pensada
+para cuando algo YA fallo) nunca tuvo este problema, porque usa
+df.iloc[-1]["close"] -- el propio cierre de la serie historica ya
+validada -- en vez de pedirle un dato nuevo a Yahoo. Fix: se elimina
+quote_yf() y la rama "fresco" usa ahora ese mismo patron: el precio
+siempre sale de la fila de df que ya se valido como fresca, nunca de una
+segunda llamada a Yahoo. La moneda ya no se lee de fast_info tampoco --
+se fija a "EUR" (EQQQ.DE cotiza en Xetra, VUSA.AS en Euronext Amsterdam,
+ambas plazas en EUR), dato que no cambia y que fast_info no aportaba
+ninguna fiabilidad extra para obtener.
 """
 
 import os
@@ -245,13 +267,6 @@ def historical_close_series_yf(symbol, desde):
     if df.empty:
         raise ValueError(f"yfinance solo devuelve cierres NaN para {symbol}")
     return df
-
-
-def quote_yf(symbol):
-    info = yf.Ticker(symbol).fast_info
-    price = float(info["last_price"])
-    currency = str(info.get("currency", "?"))
-    return price, currency
 
 
 def ultimo_conocido_en_disco(ticker):
@@ -401,22 +416,33 @@ if __name__ == "__main__":
     # participacion).
     for nombre, simbolo_yf in EU_TICKERS.items():
         df = None
-        price_hoy_yf = None
-        currency_yf = None
         try:
             df = historical_close_series_yf(simbolo_yf, desde)
-            price_hoy_yf, currency_yf = quote_yf(simbolo_yf)
         except Exception as e:
             print(f"  {nombre} ({simbolo_yf}): FALLO Yahoo -> {type(e).__name__}: {e}")
 
         ultima_fecha_yf = df.iloc[-1]["date"] if df is not None and len(df) else None
         fresco = (
-            df is not None and price_hoy_yf is not None and ultima_fecha_yf is not None
+            df is not None and ultima_fecha_yf is not None
             and fecha_cierre_us is not None
             and ultima_fecha_yf.strftime("%Y-%m-%d") == fecha_cierre_us
         )
 
         if fresco:
+            # FIX 2026-12-21 (detectado por Mariano -- EQQQ mostraba 669,54 EUR
+            # cuando el cierre real era 633,20 EUR): antes, el precio salia de
+            # quote_yf()/fast_info, una llamada a Yahoo DISTINTA de la serie
+            # historica que se usa para validar "fresco". fast_info es poco
+            # fiable para ETPs de poco volumen (puede devolver un precio
+            # cacheado/obsoleto) y no hay garantia de que este sincronizado con
+            # la fecha de la serie historica -- la fecha pasaba la validacion
+            # pero el precio podia venir de otro momento. Fix: el precio sale
+            # SIEMPRE de la misma fila de df que ya se valido como fresca
+            # (mismo patron que ya usaba la rama proxy mas abajo, que nunca
+            # tuvo este problema). Ya no hace falta llamar a Yahoo una segunda
+            # vez ni a la funcion quote_yf() (eliminada).
+            price_hoy_yf = float(df.iloc[-1]["close"])
+            currency_yf = "EUR"  # EQQQ.DE (Xetra) y VUSA.AS (Euronext Amsterdam) cotizan en EUR
             chg = chg_periodos(df, price_hoy_yf, hasta, year_start)
             resultado[nombre] = {
                 "price": price_hoy_yf,
