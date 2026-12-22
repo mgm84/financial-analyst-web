@@ -1,10 +1,10 @@
 {
-  "generado_en_utc": "2026-12-21T01:22:00.919565+00:00",
+  "generado_en_utc": "2026-12-22T03:22:59.362613+00:00",
   "cesta": {
-    "caida_usd_pct": -10.87,
-    "caida_eur_pct": -5.92,
+    "caida_usd_pct": -10.35,
+    "caida_eur_pct": -5.56,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.06666
+    "eur_usd": 1.06889
   },
   "puerta_1": {
     "umbral_pct": null,
@@ -19,7 +19,7 @@
     {
       "ticker": "EQIX",
       "peso_pct": 17,
-      "precio": 1054.31,
+      "precio": 1055.02,
       "max_52s": 1115.94,
       "caida_pct": -5.5,
       "senal_idiosincratica": false
@@ -27,49 +27,49 @@
     {
       "ticker": "ASML",
       "peso_pct": 16,
-      "precio": 1434.43,
+      "precio": 1408.56,
       "max_52s": 1989.44,
-      "caida_pct": -27.9,
+      "caida_pct": -29.2,
       "senal_idiosincratica": true
     },
     {
       "ticker": "TSM",
       "peso_pct": 15,
-      "precio": 355.06,
+      "precio": 358.04,
       "max_52s": 485.8,
-      "caida_pct": -26.9,
+      "caida_pct": -26.3,
       "senal_idiosincratica": true
     },
     {
       "ticker": "PWR",
       "peso_pct": 14,
-      "precio": 658.01,
+      "precio": 662.64,
       "max_52s": 785.24,
-      "caida_pct": -16.2,
+      "caida_pct": -15.6,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ANET",
       "peso_pct": 14,
-      "precio": 226.2,
-      "max_52s": 226.2,
+      "precio": 230.67,
+      "max_52s": 230.67,
       "caida_pct": 0.0,
       "senal_idiosincratica": false
     },
     {
       "ticker": "AVGO",
       "peso_pct": 13,
-      "precio": 391.05,
+      "precio": 399.79,
       "max_52s": 481.57,
-      "caida_pct": -18.8,
+      "caida_pct": -17.0,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ETN",
       "peso_pct": 11,
-      "precio": 335.34,
+      "precio": 337.04,
       "max_52s": 459.96,
-      "caida_pct": -27.1,
+      "caida_pct": -26.7,
       "senal_idiosincratica": true
     }
   ]
