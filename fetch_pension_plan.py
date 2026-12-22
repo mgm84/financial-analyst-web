@@ -22,6 +22,7 @@ Uso:
 from __future__ import annotations
 
 import re
+import time
 import urllib.request
 from dataclasses import dataclass
 from datetime import date
@@ -66,10 +67,38 @@ def fetch_vl(codigo_dgsfp: str, timeout: int = 15) -> VLResultado:
     """Descarga la ficha de quefondos.com para `codigo_dgsfp` (ej. "N2247") y extrae
     el valor liquidativo. Nunca lanza excepción por un fallo de parseo -- solo por
     un fallo de red grave, que el Action ya trata como "no hay datos hoy" igual que
-    con el resto de ficheros."""
-    url = QUEFONDOS_URL.format(codigo=codigo_dgsfp)
+    con el resto de ficheros.
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    FIX 2026-12-23 (detectado por Mariano): el VL de N2247 se quedo 4 dias
+    seguidos clavado en el mismo valor y fecha (151,343439 EUR, 15/12)
+    mientras que la pagina real de quefondos.com ya mostraba un VL mas
+    reciente (157,872531 EUR, 17/12) -- confirmado con una consulta en
+    vivo desde fuera del runner del Action. La causa mas probable es algun
+    cache intermedio (CDN/WAF delante de quefondos.com) devolviendo una
+    copia vieja de la pagina a la IP del runner (las IPs de datacenter de
+    GitHub Actions suelen estar catalogadas como trafico "no humano", un
+    objetivo tipico para este tipo de cache) -- no se ha podido confirmar
+    el mecanismo exacto con certeza porque este sandbox tampoco tiene
+    salida de red hacia quefondos.com, asi que esto es la hipotesis mas
+    solida disponible, no un diagnostico probado. El fix: cabeceras
+    explicitas de no-cache + un parametro de cache-busting en la URL, para
+    reducir la probabilidad de que una cache intermedia sirva una copia
+    vieja. Esto no puede GARANTIZAR datos frescos (la propia quefondos.com
+    podria no haber publicado un VL nuevo ese dia), pero elimina la causa
+    mas probable detectada. Ver tambien el aviso "aviso_sin_cambios" que
+    refresh_market_data.py añade cuando el VL+fecha no cambian respecto al
+    dia anterior, para que una repeticion real (no cache) se note enseguida
+    en vez de pasar inadvertida varios dias como paso esta vez."""
+    url = QUEFONDOS_URL.format(codigo=codigo_dgsfp) + f"&_={int(time.time())}"
+
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache",
+        },
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         html = resp.read().decode("utf-8", errors="replace")
 
