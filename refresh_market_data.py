@@ -220,6 +220,18 @@ PROXY_TICKERS = {
     "VUSA": "VOO",   # Vanguard S&P 500 UCITS -> Vanguard S&P 500 (US)
 }
 
+# FIX 2026-12-23 (ver incidente EQQQ 2026-12-22, detectado por Mariano: el
+# correo mostro 668,21 EUR calculados cuando el cierre real, segun DEGIRO
+# Y TradingView -- dos fuentes independientes -- era 633 EUR). El ancla del
+# proxy (precio_base) solo tenia 1 dia habil de antiguedad (viernes 18/12 ->
+# lunes 21/12, justo el caso normal de esta rama), asi que un control de
+# "antiguedad en dias" NO habria detectado nada raro -- el problema no era
+# que el ancla fuese vieja, era que el VALOR en si (669,54 EUR del 18/12,
+# via yfinance) estaba mal de origen. Se descarto un dividendo/distribucion
+# como causa (el yield anual total de EQQQ es ~0,3%, no puede mover un 5%).
+# Ver ancla_sospechosa() mas abajo para el control que se añade.
+UMBRAL_DIVERGENCIA_ANCLA_PCT = 3.0  # puntos porcentuales
+
 # Planes de pensiones españoles (codigo DGSFP, NO ticker de mercado) --
 # ver nota "AÑADIDO 2026-12-10" en la cabecera y fetch_pension_plan.py.
 PENSIONES_DGSFP = ["N2247"]
@@ -292,6 +304,30 @@ def ultimo_conocido_en_disco(ticker):
         return None, None
 
 
+def ultimo_valor_pension_en_disco(codigo):
+    """FIX 2026-12-23 (ver incidente pension N2247 detectado por Mariano:
+    el VL se quedo clavado 4 dias seguidos en el mismo valor Y la misma
+    fecha, 151,343439 EUR / 15-12, mientras quefondos.com ya mostraba un
+    VL mas reciente). Devuelve (price, fecha) del ultimo valor COMMITEADO
+    para `codigo`, en crudo, SOLO para comparar por igualdad exacta contra
+    el valor recien scrapeado -- deliberadamente no reutiliza el
+    pd.Timestamp(...) de ultimo_conocido_en_disco() porque la fecha de un
+    plan de pensiones viene como texto dd/mm/aaaa (formato de
+    quefondos.com), no aaaa-mm-dd, y parsearla de forma generica es mas
+    riesgoso que innecesario aqui: solo se necesita comparar cadenas.
+    Devuelve (None, None) si no hay nada usable."""
+    if not OUT_PATH.exists():
+        return None, None
+    try:
+        anterior = json.loads(OUT_PATH.read_text())
+        info = anterior.get("market", {}).get(codigo)
+        if not info or info.get("price") is None or not info.get("fecha"):
+            return None, None
+        return info["price"], info["fecha"]
+    except Exception:
+        return None, None
+
+
 def valor_en_o_antes(df, fecha):
     prev = df[df["date"] <= fecha]
     if len(prev) == 0:
@@ -355,6 +391,49 @@ def serie_proxy_en_eur(df_proxy_usd, fx_df):
     )
     df_eur["close"] = df_eur["close"] / df_eur["close_fx"]
     return df_eur[["date", "close"]].dropna().reset_index(drop=True)
+
+
+def ancla_sospechosa(df_propio, fecha_base, df_proxy_eur, umbral_pct=UMBRAL_DIVERGENCIA_ANCLA_PCT):
+    """Sanity check para el ANCLA del proxy (ver incidente EQQQ 2026-12-22:
+    el ancla del 18/12 -- 669,54 EUR via yfinance -- estaba mal de origen,
+    pese a tener solo 1 dia habil de antiguedad, lo cual un control de
+    "antiguedad en dias" no detecta).
+
+    Compara el movimiento del PROPIO ticker en la fecha ancla (respecto a
+    su sesion anterior, ambas ya presentes en el historico que el script
+    descarga de todas formas -- no hace falta ninguna llamada nueva)
+    contra el movimiento del proxy en EUR en esa misma ventana de fechas.
+    Si divergen mas de `umbral_pct` puntos, el ancla se considera no
+    fiable y se trata como fallo (ver uso mas abajo).
+
+    Devuelve (sospechoso: bool, detalle: str | None); (False, None) si no
+    hay suficiente historia propia para comparar (en ese caso no se
+    bloquea el proxy por este motivo -- el resto de guardas ya cubren la
+    falta de datos)."""
+    anteriores = df_propio[df_propio["date"] < fecha_base]
+    if len(anteriores) == 0:
+        return False, None
+    cierre_anterior_propio = float(anteriores.iloc[-1]["close"])
+    cierre_ancla_propio = valor_en_o_antes(df_propio, fecha_base)
+    if cierre_anterior_propio == 0 or cierre_ancla_propio is None:
+        return False, None
+    movimiento_propio_pct = (cierre_ancla_propio / cierre_anterior_propio - 1) * 100
+
+    proxy_en_ancla = valor_en_o_antes(df_proxy_eur, fecha_base)
+    proxy_antes_de_ancla = valor_en_o_antes(df_proxy_eur, anteriores.iloc[-1]["date"])
+    if proxy_en_ancla is None or proxy_antes_de_ancla is None or proxy_antes_de_ancla == 0:
+        return False, None
+    movimiento_proxy_pct = (proxy_en_ancla / proxy_antes_de_ancla - 1) * 100
+
+    divergencia = abs(movimiento_propio_pct - movimiento_proxy_pct)
+    if divergencia > umbral_pct:
+        fecha_txt = fecha_base.strftime("%Y-%m-%d") if hasattr(fecha_base, "strftime") else str(fecha_base)
+        return True, (
+            f"ancla del {fecha_txt}: movimiento propio {movimiento_propio_pct:+.2f}% "
+            f"vs proxy {movimiento_proxy_pct:+.2f}% "
+            f"(divergencia {divergencia:.2f} puntos, umbral {umbral_pct})"
+        )
+    return False, None
 
 
 if __name__ == "__main__":
@@ -481,6 +560,19 @@ if __name__ == "__main__":
             print(f"  {nombre}: proxy no disponible (serie del proxy no cubre las fechas necesarias) -- se omite")
             continue
 
+        # FIX 2026-12-23: control de divergencia del ancla (ver incidente
+        # EQQQ 2026-12-22 y ancla_sospechosa() mas arriba). Solo aplica
+        # cuando tenemos historico propio real (df) con el que comparar --
+        # si precio_base vino del fallback a disco (ultimo_conocido_en_disco)
+        # no hay serie propia fiable para este chequeo, y el resto de
+        # guardas ya cubren ese caso.
+        if df is not None and len(df):
+            sospechoso, detalle = ancla_sospechosa(df, fecha_base, df_proxy_eur)
+            if sospechoso:
+                fallos.append(nombre)
+                print(f"  {nombre}: ANCLA SOSPECHOSA, se omite -- {detalle}")
+                continue
+
         retorno = proxy_hoy / proxy_en_base - 1
         price_eur = precio_base * (1 + retorno)
 
@@ -517,13 +609,26 @@ if __name__ == "__main__":
     for codigo in PENSIONES_DGSFP:
         r = fetch_vl(codigo)
         if r.ok:
+            # FIX 2026-12-23: detecta un VL repetido identico (mismo precio
+            # Y misma fecha que el dia anterior) y lo marca explicitamente
+            # en vez de dejarlo pasar en silencio -- ver incidente N2247
+            # (4 dias clavado) y ultimo_valor_pension_en_disco() mas arriba.
+            # No es un fallo (puede ser una repeticion real/legitima de la
+            # fuente), pero conviene que se note desde el primer dia.
+            precio_anterior, fecha_anterior = ultimo_valor_pension_en_disco(codigo)
+            sin_cambios = (precio_anterior is not None and fecha_anterior is not None
+                           and precio_anterior == r.vl and fecha_anterior == r.fecha)
             resultado[codigo] = {
                 "price": r.vl,
                 "currency": "EUR",
                 "chg": {"1D": 0.0, "5D": 0.0},
                 "fecha": r.fecha,  # formato dd/mm/aaaa (quefondos.com), no aaaa-mm-dd como el resto -- solo se usa para mostrar, no se compara/parsea en ningun otro sitio del pipeline
+                "aviso_sin_cambios": sin_cambios,
             }
-            print(f"  {codigo}: ok  {r.vl:,.6f} EUR  (VL a {r.fecha}, quefondos.com)")
+            if sin_cambios:
+                print(f"  {codigo}: ok, PERO sin cambios respecto a ayer  {r.vl:,.6f} EUR  (VL a {r.fecha}, quefondos.com) -- revisar si es repeticion real o cache")
+            else:
+                print(f"  {codigo}: ok  {r.vl:,.6f} EUR  (VL a {r.fecha}, quefondos.com)")
         else:
             fallos.append(codigo)
             print(f"  {codigo}: FALLO -> {r.error}")
