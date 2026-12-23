@@ -607,7 +607,18 @@ if __name__ == "__main__":
     # -- chg se fuerza a 0.0 en 1D/5D para no romper el calculo ponderado
     # de compute_patrimonio.py (ver esa nota, es importante, no poner {}).
     for codigo in PENSIONES_DGSFP:
-        r = fetch_vl(codigo)
+        # FIX 2026-12-23: defensa extra, redundante con el try/except ya
+        # anadido dentro de fetch_vl() -- si por lo que sea esa funcion
+        # vuelve a lanzar una excepcion no prevista (aqui o en una version
+        # futura), que NO tumbe el resto del Action (precios, email,
+        # commit). Un fallo en esta subcartera siempre debe degradar a
+        # "omitir Pensiones hoy", nunca a "todo el pipeline diario falla".
+        try:
+            r = fetch_vl(codigo)
+        except Exception as e:
+            fallos.append(codigo)
+            print(f"  {codigo}: FALLO INESPERADO (excepcion no capturada en fetch_vl) -> {type(e).__name__}: {e}")
+            continue
         if r.ok:
             # FIX 2026-12-23: detecta un VL repetido identico (mismo precio
             # Y misma fecha que el dia anterior) y lo marca explicitamente
