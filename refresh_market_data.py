@@ -446,6 +446,7 @@ if __name__ == "__main__":
     resultado = {}
     fallos = []
     proxies_usados = []
+    anclas_rechazadas = []
     fecha_cierre_us = None  # fecha real (YYYY-MM-DD) del ultimo cierre US -- ver FIX 2026-09-17 en la cabecera
     series_us = {}  # guarda el DataFrame historico de cada ticker US ya pedido -- se reutiliza si hace falta como proxy
 
@@ -569,8 +570,61 @@ if __name__ == "__main__":
         if df is not None and len(df):
             sospechoso, detalle = ancla_sospechosa(df, fecha_base, df_proxy_eur)
             if sospechoso:
+                # FIX 2026-12-23 (parte 2, a peticion de Mariano -- "conectemos
+                # la pieza: usamos el precio validado cuando el ancla se
+                # rechaza"): en vez de omitir el ticker entero (que lo deja a
+                # 0 EUR en el Total, ver incidente del propio 23/12), se usa
+                # el ultimo precio que este mismo pipeline llego a COMMITEAR
+                # -- ultimo_conocido_en_disco(), ya existia pero no estaba
+                # conectado aqui. OJO con un riesgo real: el precio
+                # commiteado ayer puede ser el MISMO dato malo que hizo
+                # saltar esta alarma la primera vez (ver incidente EQQQ
+                # 2026-12-22 -- 668,21 EUR commiteado cuando el cierre real
+                # era 633 EUR, el commit paso ANTES de que existiese este
+                # chequeo). Para no perpetuar ese numero indefinidamente
+                # etiquetado como "solo un poco viejo": si el precio YA
+                # commiteado tambien lleva "ancla_rechazada": true (es decir,
+                # ya era el fallback de una rechazada previa, no un precio
+                # fresco ni un proxy validado), NO se encadena una segunda
+                # vez -- se cae al comportamiento antiguo (omitir del todo,
+                # 0 EUR + aviso "no incluye"). Maximo UN dia de margen con el
+                # ultimo precio conocido; si el problema sigue al dia
+                # siguiente, mejor un hueco visible que un numero viejo
+                # repetido sin que nadie se entere.
+                anterior_bruto = None
+                if OUT_PATH.exists():
+                    try:
+                        anterior_bruto = json.loads(OUT_PATH.read_text()).get("market", {}).get(nombre)
+                    except Exception:
+                        anterior_bruto = None
+                ya_sin_validar = bool(anterior_bruto and anterior_bruto.get("ancla_rechazada"))
+
+                precio_commiteado, fecha_commiteada = ultimo_conocido_en_disco(nombre)
+                if precio_commiteado is not None and fecha_commiteada is not None and not ya_sin_validar:
+                    fecha_commiteada_str = fecha_commiteada.strftime("%Y-%m-%d") if hasattr(fecha_commiteada, "strftime") else str(fecha_commiteada)
+                    resultado[nombre] = {
+                        "price": precio_commiteado,
+                        "currency": "EUR",
+                        # chg a None (no 0.0 -- compara con N2247, que SI usa
+                        # 0.0 a proposito porque nunca tiene chg medible, ver
+                        # nota "AÑADIDO 2026-12-10"): aqui SI es medible la
+                        # mayoria de dias, hoy no se puede confiar en el, asi
+                        # que calcular_bloque() debe marcar "incompleto" para
+                        # el % (no fingir un 0% de movimiento).
+                        "chg": {k: None for k in ("1D", "5D", "1M", "3M", "6M", "YTD", "1Y")},
+                        "high52": (anterior_bruto or {}).get("high52"),
+                        "fecha": fecha_commiteada_str,
+                        "ancla_rechazada": True,
+                        "ancla_rechazada_detalle": detalle,
+                    }
+                    anclas_rechazadas.append(nombre)
+                    print(f"  {nombre}: ANCLA SOSPECHOSA -- {detalle} -- usando ultimo precio "
+                          f"commiteado ({precio_commiteado:,.2f} EUR, {fecha_commiteada_str}), marcado sin validar")
+                    continue
+
                 fallos.append(nombre)
-                print(f"  {nombre}: ANCLA SOSPECHOSA, se omite -- {detalle}")
+                motivo = "ya se uso el fallback sin validar ayer, no se encadena otra vez" if ya_sin_validar else "no hay precio commiteado previo utilizable"
+                print(f"  {nombre}: ANCLA SOSPECHOSA, se omite -- {detalle} ({motivo})")
                 continue
 
         retorno = proxy_hoy / proxy_en_base - 1
@@ -656,6 +710,7 @@ if __name__ == "__main__":
         "eur_usd": eur_usd,
         "tickers_fallidos": fallos,
         "proxies_usados": proxies_usados,
+        "anclas_rechazadas": anclas_rechazadas,
         "market": resultado,
     }
 
@@ -664,3 +719,5 @@ if __name__ == "__main__":
     print(f"\nEscrito {OUT_PATH}")
     if proxies_usados:
         print(f"AVISO: se uso precio proxy para {proxies_usados} -- revisar en el correo de hoy")
+    if anclas_rechazadas:
+        print(f"AVISO: {anclas_rechazadas} usando el ultimo precio commiteado sin validar (ancla rechazada) -- revisar en el correo de hoy")
