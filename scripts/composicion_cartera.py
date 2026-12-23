@@ -310,7 +310,21 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
         return ""
 
     def _change_line(bloque: dict) -> str:
+        # FIX 2026-12-23: compute_patrimonio.py devuelve rendimiento_pct=None
+        # cuando el bloque viene "incompleto" (una posicion sin precio ese
+        # dia -- p.ej. el plan de pensiones cuando falla el scraping de
+        # quefondos.com, ver fetch_pension_plan.py). Antes de este fix,
+        # _change_line asumia ciegamente que pct siempre era un numero y
+        # reventaba con "'>=' not supported between instances of 'NoneType'
+        # and 'int'", tumbando la generacion de AMBOS correos (diario y
+        # semanal) aunque los datos de mercado del dia fueran perfectamente
+        # validos. El bloque "incompleto" ya se señala en otro sitio del
+        # correo (ver nota al pie / posiciones excluidas); aqui basta con no
+        # reventar y dejar constancia visible de que ese % no es fiable hoy.
         pct = bloque["rendimiento_pct"]
+        if pct is None:
+            return (f'<div style="font-size:12px;font-weight:600;color:#a3720b;margin-top:2px;">'
+                    f'% {label_periodo} no disponible (datos incompletos)</div>')
         color = "#1a7a3c" if pct >= 0 else "#b3261e"
         signo = "+" if pct >= 0 else "−"
         return f'<div style="font-size:14px;font-weight:600;color:{color};margin-top:2px;">{signo}{_fmt_pct(abs(pct))}% {label_periodo}</div>'
