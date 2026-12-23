@@ -97,6 +97,7 @@ def calcular_bloque(posiciones, market, periodo, eur_usd):
     incompleto = False
     excluidas = []
     proxy_usadas = []
+    ancla_rechazada_usadas = []
 
     for ticker, qty in posiciones.items():
         if qty is None:
@@ -111,6 +112,19 @@ def calcular_bloque(posiciones, market, periodo, eur_usd):
 
         if info.get("proxy"):
             proxy_usadas.append(ticker)
+
+        # FIX 2026-12-23: ticker con ancla de proxy rechazada por
+        # refresh_market_data.py (ver ancla_sospechosa() ahi) -- SI tiene
+        # precio hoy (el ultimo commiteado, sin validar) y SI cuenta para
+        # valor_eur (ver nota "a peticion de Mariano" en refresh_market_data
+        # -- la alternativa, dejarlo fuera del todo, borraba la posicion
+        # entera del Total). chg viene a None para este ticker, asi que el
+        # bloque entero ya queda "incompleto" por el chequeo de mas abajo
+        # (no hace falta marcarlo aqui tambien) -- esta lista es solo para
+        # poder avisar EN EL CORREO de cual ticker exactamente es el que no
+        # esta validado, en vez de un generico "datos incompletos".
+        if info.get("ancla_rechazada"):
+            ancla_rechazada_usadas.append(ticker)
 
         hoy_eur = valor_hoy_eur(qty, info, eur_usd)
         total_hoy += hoy_eur
@@ -132,6 +146,8 @@ def calcular_bloque(posiciones, market, periodo, eur_usd):
         "posiciones_excluidas": excluidas,
         "tiene_proxy": len(proxy_usadas) > 0,
         "posiciones_proxy": proxy_usadas,
+        "tiene_ancla_rechazada": len(ancla_rechazada_usadas) > 0,
+        "posiciones_ancla_rechazada": ancla_rechazada_usadas,
     }
 
 
