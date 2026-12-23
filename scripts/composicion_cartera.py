@@ -276,7 +276,12 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
     bloque_total, bloque_ia, bloque_equity: dicts con la MISMA forma que ya usa
     patrimonio.json en periodos.{diario,semanal}.{Total,bloques.IA,Equity} --
     es decir: {"valor_eur": float, "rendimiento_pct": float, "incompleto": bool,
-    "posiciones_excluidas": list, "tiene_proxy": bool, "posiciones_proxy": list[str]}
+    "posiciones_excluidas": list, "tiene_proxy": bool, "posiciones_proxy": list[str],
+    "tiene_ancla_rechazada": bool, "posiciones_ancla_rechazada": list[str]} -- estos
+    dos ultimos, añadidos 2026-12-23: un ticker cuyo precio de hoy viene del
+    ultimo commiteado sin re-validar porque refresh_market_data.py rechazo su
+    ancla de proxy (ver ancla_sospechosa() ahi) -- SI cuenta en valor_eur
+    (a diferencia de posiciones_excluidas), pero su % no es fiable hoy.
     Pasa literalmente esos sub-dicts del patrimonio.json del día, sin transformarlos.
 
     pension: {"valor_eur": float, "fecha_vl": "dd/mm/aaaa", "fuente": "quefondos.com"}
@@ -309,6 +314,44 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
             return f'<div style="font-size:11px;color:#a3720b;margin-top:4px;">⚠ incluye precio proxy: {tickers}</div>'
         return ""
 
+    def _incompleto_line(bloque: dict) -> str:
+        # FIX 2026-12-23 (segunda parte, tras el parche de _change_line):
+        # esta caja existe desde el 10/12 (build_kpi_header sustituyo a la
+        # vieja kpi_cards() de build_emails_prod.py), pero el aviso "datos
+        # incompletos" que SI tenia kpi_cards() (ver esa funcion, hoy sin
+        # usar, en build_emails_prod.py linea ~151) nunca se traslado aqui.
+        # Resultado real visto en produccion el 23/12: con EQQQ y N2247
+        # fuera de market_data.json ese dia (EQQQ por el chequeo de ancla
+        # sospechosa, N2247 por el fallo de scraping de quefondos.com),
+        # "Patrimonio total" mostro 105.812,84 € -- ~91.000 € por debajo del
+        # valor real -- sin NINGUNA marca junto a la cifra grande; el unico
+        # indicio era un "(—)" en vez de un porcentaje. compute_patrimonio.py
+        # ya calcula "incompleto"/"posiciones_excluidas" correctamente; aqui
+        # solo faltaba mostrarlo. Deliberadamente NO se intenta arrastrar el
+        # precio de ayer para rellenar el hueco (ver nota del 10/12 en
+        # refresh_market_data.py: "nunca se inventa un valor ni se repite el
+        # de ayer") -- el objetivo es que la cifra incompleta se vea como
+        # incompleta, no que se disfrace de completa.
+        if bloque.get("incompleto"):
+            tickers = ", ".join(bloque.get("posiciones_excluidas", []))
+            return (f'<div style="font-size:11px;color:#b3261e;margin-top:4px;">'
+                    f'⚠ no incluye: {tickers} (sin precio hoy)</div>')
+        return ""
+
+    def _ancla_rechazada_line(bloque: dict) -> str:
+        # FIX 2026-12-23 (parte 3 -- "conectemos la pieza: usamos el precio
+        # validado cuando el ancla se rechaza"): distinto de _incompleto_line
+        # de arriba -- este ticker SI cuenta en el valor_eur del bloque (no
+        # esta en posiciones_excluidas), pero con el ultimo precio commiteado
+        # sin re-validar hoy (ver ancla_sospechosa() y el fallback en
+        # refresh_market_data.py), asi que conviene decirlo por separado y no
+        # dejar que se confunda con un simple "proxy" normal.
+        if bloque.get("tiene_ancla_rechazada"):
+            tickers = ", ".join(bloque.get("posiciones_ancla_rechazada", []))
+            return (f'<div style="font-size:11px;color:#b3261e;margin-top:4px;">'
+                    f'⚠ {tickers}: precio sin validar hoy, usando el último confirmado</div>')
+        return ""
+
     def _change_line(bloque: dict) -> str:
         # FIX 2026-12-23: compute_patrimonio.py devuelve rendimiento_pct=None
         # cuando el bloque viene "incompleto" (una posicion sin precio ese
@@ -333,24 +376,31 @@ def build_kpi_header(bloque_total: dict, bloque_ia: dict, bloque_equity: dict, p
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8a8677;margin-bottom:6px;">Patrimonio total</div>
           <div style="font-size:22px;font-weight:700;color:#141413;">{_fmt_eur2(bloque_total["valor_eur"])}&nbsp;€</div>
           {_change_line(bloque_total)}
+          {_incompleto_line(bloque_total)}
+          {_ancla_rechazada_line(bloque_total)}
           {_proxy_line(bloque_total)}
         </td>'''
     box_ia = f'''      <td style="padding:14px 18px;background:#faf9f5;border:1px solid #e8e5db;border-radius:8px;font-family:{FONT};" width="25%">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8a8677;margin-bottom:6px;">Capas IA</div>
           <div style="font-size:22px;font-weight:700;color:#141413;">{_fmt_eur2(bloque_ia["valor_eur"])}&nbsp;€</div>
           {_change_line(bloque_ia)}
+          {_incompleto_line(bloque_ia)}
+          {_ancla_rechazada_line(bloque_ia)}
           {_proxy_line(bloque_ia)}
         </td>'''
     box_equity = f'''      <td style="padding:14px 18px;background:#faf9f5;border:1px solid #e8e5db;border-radius:8px;font-family:{FONT};" width="25%">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8a8677;margin-bottom:6px;">Equity (DEGIRO+GBM)</div>
           <div style="font-size:22px;font-weight:700;color:#141413;">{_fmt_eur2(bloque_equity["valor_eur"])}&nbsp;€</div>
           {_change_line(bloque_equity)}
+          {_incompleto_line(bloque_equity)}
+          {_ancla_rechazada_line(bloque_equity)}
           {_proxy_line(bloque_equity)}
         </td>'''
     box_pension = f'''      <td style="padding:14px 18px;background:#fdf8ec;border:1px solid #f0e3c2;border-radius:8px;font-family:{FONT};" width="25%">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8a8677;margin-bottom:6px;">Plan Pensiones</div>
           <div style="font-size:22px;font-weight:700;color:#141413;">{_fmt_eur2(pension["valor_eur"])}&nbsp;€</div>
           <div style="font-size:11.5px;color:#a3720b;margin-top:2px;">VL a {pension["fecha_vl"]} · {pension["fuente"]}</div>
+          {_incompleto_line(pension)}
         </td>'''
 
     return (
