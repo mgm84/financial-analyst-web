@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-22T03:29:59.397684+00:00",
+  "generado_en_utc": "2026-12-23T02:44:55.072606+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -59709,18 +59709,14 @@
       "subindustria": "Human Resource & Employment Services",
       "metodo": "roic",
       "flags": [],
-      "ultima_fecha_reporte": "2026-08-31",
-      "mediana_rentabilidad_8a": 0.437,
+      "ultima_fecha_reporte": "2026-11-30",
+      "mediana_rentabilidad_8a": 0.412,
       "pct_trimestres_sostenido": 1.0,
-      "deuda_neta_ebitda": -0.18,
+      "deuda_neta_ebitda": -0.2,
       "variacion_2020": 0.01,
       "variacion_2022": 0.23,
       "metrica_valoracion": "P/FCF",
       "serie_valoracion": [
-        {
-          "fecha": "2017-08-31",
-          "denominador": 2.5389
-        },
         {
           "fecha": "2017-11-30",
           "denominador": 2.5551
@@ -59823,39 +59819,39 @@
         },
         {
           "fecha": "2024-02-29",
-          "denominador": 5.1886
+          "denominador": 5.2032
         },
         {
           "fecha": "2024-05-31",
-          "denominador": 4.6697
+          "denominador": 4.6962
         },
         {
           "fecha": "2024-08-31",
-          "denominador": 4.3739
+          "denominador": 4.4004
         },
         {
           "fecha": "2024-11-30",
-          "denominador": 4.3126
+          "denominador": 4.3391
         },
         {
           "fecha": "2025-02-28",
-          "denominador": 4.4251
+          "denominador": 4.437
         },
         {
           "fecha": "2025-05-31",
-          "denominador": 4.8874
+          "denominador": 4.7174
         },
         {
           "fecha": "2025-08-31",
-          "denominador": 5.3128
+          "denominador": 5.1426
         },
         {
           "fecha": "2025-11-30",
-          "denominador": 5.6979
+          "denominador": 5.5273
         },
         {
           "fecha": "2026-02-28",
-          "denominador": 5.967
+          "denominador": 5.7962
         },
         {
           "fecha": "2026-05-31",
@@ -59864,20 +59860,20 @@
         {
           "fecha": "2026-08-31",
           "denominador": 5.6554
+        },
+        {
+          "fecha": "2026-11-30",
+          "denominador": 5.4596
         }
       ],
       "trayectoria_negocio": {
-        "crecimiento_reciente_3a": 8.8,
-        "crecimiento_anterior_3a": 7.2,
-        "margen_reciente": 72.9,
-        "margen_anterior": 70.4
+        "crecimiento_reciente_3a": 9.1,
+        "crecimiento_anterior_3a": 7.9,
+        "margen_reciente": 73.1,
+        "margen_anterior": 70.7
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false,
-      "pasa_deuda": true,
-      "pasa_rentabilidad": true,
-      "pasa_consistencia": true,
-      "supera_filtro_calidad": true
+      "solapa_cartera_ia": false
     },
     {
       "ticker": "PYPL",
