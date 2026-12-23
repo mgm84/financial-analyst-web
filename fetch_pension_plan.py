@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from datetime import date
@@ -99,8 +100,25 @@ def fetch_vl(codigo_dgsfp: str, timeout: int = 15) -> VLResultado:
             "Pragma": "no-cache",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        html = resp.read().decode("utf-8", errors="replace")
+    # FIX 2026-12-23 (incidente: Action "Tramos y percentiles diario" del
+    # 2026-12-23 cayo entero por un HTTPError 400 aqui, sin capturar --
+    # ver tambien el comentario de la cabecera de esta funcion, que ya
+    # PROMETIA que un fallo de red no tumba el Action: la promesa no se
+    # cumplia en el codigo, solo en el comentario. Un error de red real
+    # (400, timeout, DNS, lo que sea) ahora se convierte en VLResultado
+    # ok=False en vez de propagar la excepcion -- el llamador (ver
+    # refresh_market_data.py, bloque "Planes de pensiones") ya sabe tratar
+    # ok=False como "omitir esta subcartera hoy", igual que con cualquier
+    # otro fallo de parseo.
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            html = resp.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, OSError) as e:
+        return VLResultado(
+            ok=False,
+            error=f"Fallo de red al pedir la ficha de quefondos.com ({type(e).__name__}): {e}",
+            fuente_url=url,
+        )
 
     vl_matches = _VL_PATTERN.findall(html)
     fecha_matches = _FECHA_PATTERN.findall(html)
