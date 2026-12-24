@@ -1,10 +1,10 @@
 {
-  "generado_en_utc": "2026-12-23T19:23:55.087154+00:00",
+  "generado_en_utc": "2026-12-24T02:45:07.019443+00:00",
   "cesta": {
-    "caida_usd_pct": -11.41,
-    "caida_eur_pct": -6.55,
+    "caida_usd_pct": -10.8,
+    "caida_eur_pct": -6.04,
     "maximo_eur_fecha": "2026-10-06",
-    "eur_usd": 1.06749
+    "eur_usd": 1.06896
   },
   "puerta_1": {
     "umbral_pct": null,
@@ -19,57 +19,57 @@
     {
       "ticker": "EQIX",
       "peso_pct": 17,
-      "precio": 1063.5,
+      "precio": 1061.93,
       "max_52s": 1115.94,
-      "caida_pct": -4.7,
+      "caida_pct": -4.8,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ASML",
       "peso_pct": 16,
-      "precio": 1355.69,
+      "precio": 1365.01,
       "max_52s": 1989.44,
-      "caida_pct": -31.9,
+      "caida_pct": -31.4,
       "senal_idiosincratica": true
     },
     {
       "ticker": "TSM",
       "peso_pct": 15,
-      "precio": 346.89,
+      "precio": 349.85,
       "max_52s": 485.8,
-      "caida_pct": -28.6,
+      "caida_pct": -28.0,
       "senal_idiosincratica": true
     },
     {
       "ticker": "PWR",
       "peso_pct": 14,
-      "precio": 660.96,
+      "precio": 664.85,
       "max_52s": 785.24,
-      "caida_pct": -15.8,
+      "caida_pct": -15.3,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ANET",
       "peso_pct": 14,
-      "precio": 230.44,
-      "max_52s": 230.67,
-      "caida_pct": -0.1,
+      "precio": 231.83,
+      "max_52s": 231.83,
+      "caida_pct": 0.0,
       "senal_idiosincratica": false
     },
     {
       "ticker": "AVGO",
       "peso_pct": 13,
-      "precio": 395.92,
+      "precio": 399.65,
       "max_52s": 481.57,
-      "caida_pct": -17.8,
+      "caida_pct": -17.0,
       "senal_idiosincratica": false
     },
     {
       "ticker": "ETN",
       "peso_pct": 11,
-      "precio": 333.38,
+      "precio": 335.89,
       "max_52s": 459.96,
-      "caida_pct": -27.5,
+      "caida_pct": -27.0,
       "senal_idiosincratica": true
     }
   ]
