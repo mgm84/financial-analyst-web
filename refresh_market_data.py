@@ -539,11 +539,31 @@ if __name__ == "__main__":
         # no es el de fecha_cierre_us (dato de hoy aun no consolidado).
         print(f"  {nombre} ({simbolo_yf}): dato de hoy no disponible/fresco en yfinance -- probando proxy FMP")
 
+        # FIX 2026-12-24 (detectado por Mariano -- EQQQ y VUSA cayeron a
+        # proxy el mismo dia anclando en el 22/12 pese a que el 23/12 ya
+        # se habia conseguido y commiteado un cierre fresco y bueno,
+        # 633,40 EUR; en EQQQ esto disparo ancla_sospechosa, en VUSA paso
+        # desapercibido por poco -- divergencia de solo 0,26 puntos,
+        # dentro del umbral). Causa: este bloque SIEMPRE tomaba como ancla
+        # la ultima fila de `df` (la llamada EN VIVO a yfinance de HOY),
+        # sin comparar nunca contra lo que ya habia commiteado en disco de
+        # una ejecucion anterior -- solo caia al disco si yfinance no
+        # devolvia NADA. Pero yfinance puede devolver ALGO hoy y que ese
+        # "algo" sea mas viejo que un cierre que la propia serie SI dio
+        # ayer (visto en produccion: el cierre del 23/12 estaba disponible
+        # ayer y dejo de estarlo hoy, sin excepcion ni fila NaN de por
+        # medio). Fix: comparar la fecha del ultimo commit en disco contra
+        # la fecha que acaba de devolver yfinance, y quedarse siempre con
+        # la mas reciente de las dos como ancla -- nunca con "la que
+        # llego primero en el codigo".
+        precio_base, fecha_base = None, None
         if df is not None and len(df):
             precio_base = float(df.iloc[-1]["close"])
             fecha_base = df.iloc[-1]["date"]
-        else:
-            precio_base, fecha_base = ultimo_conocido_en_disco(nombre)
+
+        precio_disco, fecha_disco = ultimo_conocido_en_disco(nombre)
+        if fecha_disco is not None and (fecha_base is None or fecha_disco > fecha_base):
+            precio_base, fecha_base = precio_disco, fecha_disco
 
         proxy_t = PROXY_TICKERS.get(nombre)
         df_proxy = series_us.get(proxy_t)
