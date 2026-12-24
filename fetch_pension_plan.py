@@ -22,7 +22,6 @@ Uso:
 from __future__ import annotations
 
 import re
-import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -89,8 +88,28 @@ def fetch_vl(codigo_dgsfp: str, timeout: int = 15) -> VLResultado:
     mas probable detectada. Ver tambien el aviso "aviso_sin_cambios" que
     refresh_market_data.py añade cuando el VL+fecha no cambian respecto al
     dia anterior, para que una repeticion real (no cache) se note enseguida
-    en vez de pasar inadvertida varios dias como paso esta vez."""
-    url = QUEFONDOS_URL.format(codigo=codigo_dgsfp) + f"&_={int(time.time())}"
+    en vez de pasar inadvertida varios dias como paso esta vez.
+
+    FIX 2026-12-24 (detectado por Mariano: el fix de arriba tumbo la
+    peticion entera los dos dias que corrio -- Action del 23/12, HTTPError
+    400 sin capturar, y del 24/12, ya capturado como ok=False). Confirmado
+    con pruebas manuales directas contra quefondos.com (reqbin.com, fuera
+    del runner): "?isin=N2247" solo -> 200 OK con la ficha real; el mismo
+    GET con "&_=<timestamp>" anadido -> 400, pagina de error propia de
+    VDOS/quefondos ("sintaxis incorrecta"), NO una pagina de bloqueo de WAF
+    generica. Las cabeceras Cache-Control/Pragma NO son la causa (probado
+    sin ellas, con el parametro puesto, tambien da 400). Diagnostico: esta
+    ruta de quefondos.com no tolera un segundo parametro de query junto a
+    "isin" -- el propio "_=" rompe su router, no nos esta bloqueando por
+    parecer trafico de datacenter/bot. Fix: se quita el parametro de
+    cache-busting de la URL. Se dejan las cabeceras no-cache (son
+    estandar, no se ha visto que den problema, y por si ayudan algo contra
+    el cache intermedio que motivo el fix original). OJO: esto no
+    garantiza que el problema original (VL clavado varios dias, ver fix de
+    arriba) no reaparezca -- solo garantiza que la peticion vuelve a
+    funcionar. Si la staleness reaparece, revisar de nuevo con las mismas
+    pruebas manuales antes de tocar nada a ciegas."""
+    url = QUEFONDOS_URL.format(codigo=codigo_dgsfp)
 
     req = urllib.request.Request(
         url,
