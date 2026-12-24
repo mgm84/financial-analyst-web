@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-23T02:44:55.072606+00:00",
+  "generado_en_utc": "2026-12-24T02:56:15.556561+00:00",
   "universo": [
     {
       "ticker": "MMM",
@@ -59873,7 +59873,11 @@
         "margen_anterior": 70.7
       },
       "deterioro_doble": false,
-      "solapa_cartera_ia": false
+      "solapa_cartera_ia": false,
+      "pasa_deuda": true,
+      "pasa_rentabilidad": true,
+      "pasa_consistencia": true,
+      "supera_filtro_calidad": true
     },
     {
       "ticker": "PYPL",
