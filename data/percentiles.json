@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-25T02:40:08.581357+00:00",
+  "generado_en_utc": "2026-12-26T02:25:44.466615+00:00",
   "avisos_conversion_faltante": [],
   "monedas_reportadas": {
     "ASML": "EUR",
@@ -27,7 +27,7 @@
       "ticker": "ASML",
       "peso_pct": 16,
       "metrica": "PER",
-      "hoy": 35.8,
+      "hoy": 35.7,
       "mediana": 39.8,
       "min": 28.0,
       "max": 57.0,
