@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-25",
-  "generado_en_utc": "2026-12-25T02:47:46.387171+00:00",
+  "fecha": "2026-12-26",
+  "generado_en_utc": "2026-12-26T02:35:32.966794+00:00",
   "universo_calculable": 61,
   "bajo_umbral": 17,
   "tickers_bajo_umbral": [
@@ -29,7 +29,7 @@
       "subindustria": "Application Software",
       "precio": 209.3,
       "variacion_1d": 2.07,
-      "vs_max_52s": -40.84,
+      "vs_max_52s": -40.74,
       "vs_max_9a": -69.59,
       "metrica": "P/FCF",
       "ratio_hoy": 8.17,
@@ -666,7 +666,7 @@
         "subindustria": "Application Software",
         "precio": 209.3,
         "variacion_1d": 2.07,
-        "vs_max_52s": -40.84,
+        "vs_max_52s": -40.74,
         "vs_max_9a": -69.59,
         "metrica": "P/FCF",
         "ratio_hoy": 8.17,
