@@ -1,12 +1,12 @@
 {
-  "generado_en_utc": "2027-01-01T02:53:09.061435+00:00",
+  "generado_en_utc": "2027-01-02T02:45:29.669431+00:00",
   "fecha_cierre": "2026-12-31",
-  "eur_usd": 1.05396,
+  "eur_usd": 1.05441,
   "periodos": {
     "diario": {
       "bloques": {
         "IA": {
-          "valor_eur": 29476.25,
+          "valor_eur": 29463.67,
           "rendimiento_pct": -1.3,
           "incompleto": false,
           "posiciones_excluidas": [],
@@ -16,20 +16,19 @@
           "posiciones_ancla_rechazada": []
         },
         "Equity_DEGIRO": {
-          "valor_eur": 143396.65,
-          "rendimiento_pct": -1.06,
+          "valor_eur": 143254.99,
+          "rendimiento_pct": -1.15,
           "incompleto": false,
           "posiciones_excluidas": [],
           "tiene_proxy": true,
           "posiciones_proxy": [
-            "EQQQ",
-            "VUSA"
+            "EQQQ"
           ],
           "tiene_ancla_rechazada": false,
           "posiciones_ancla_rechazada": []
         },
         "Equity_GBM": {
-          "valor_eur": 10531.85,
+          "valor_eur": 10527.36,
           "rendimiento_pct": -0.96,
           "incompleto": false,
           "posiciones_excluidas": [],
@@ -50,27 +49,25 @@
         }
       },
       "Equity": {
-        "valor_eur": 153928.5,
-        "rendimiento_pct": -1.06,
+        "valor_eur": 153782.34,
+        "rendimiento_pct": -1.13,
         "incompleto": false,
         "posiciones_excluidas": [],
         "tiene_proxy": true,
         "posiciones_proxy": [
-          "EQQQ",
-          "VUSA"
+          "EQQQ"
         ],
         "tiene_ancla_rechazada": false,
         "posiciones_ancla_rechazada": []
       },
       "Total": {
-        "valor_eur": 202062.88,
-        "rendimiento_pct": -0.99,
+        "valor_eur": 201904.14,
+        "rendimiento_pct": -1.05,
         "incompleto": false,
         "posiciones_excluidas": [],
         "tiene_proxy": true,
         "posiciones_proxy": [
-          "EQQQ",
-          "VUSA"
+          "EQQQ"
         ],
         "tiene_ancla_rechazada": false,
         "posiciones_ancla_rechazada": []
@@ -79,7 +76,7 @@
     "semanal": {
       "bloques": {
         "IA": {
-          "valor_eur": 29476.25,
+          "valor_eur": 29463.67,
           "rendimiento_pct": -1.93,
           "incompleto": false,
           "posiciones_excluidas": [],
@@ -89,20 +86,19 @@
           "posiciones_ancla_rechazada": []
         },
         "Equity_DEGIRO": {
-          "valor_eur": 143396.65,
-          "rendimiento_pct": -1.7,
+          "valor_eur": 143254.99,
+          "rendimiento_pct": -1.78,
           "incompleto": false,
           "posiciones_excluidas": [],
           "tiene_proxy": true,
           "posiciones_proxy": [
-            "EQQQ",
-            "VUSA"
+            "EQQQ"
           ],
           "tiene_ancla_rechazada": false,
           "posiciones_ancla_rechazada": []
         },
         "Equity_GBM": {
-          "valor_eur": 10531.85,
+          "valor_eur": 10527.36,
           "rendimiento_pct": -2.49,
           "incompleto": false,
           "posiciones_excluidas": [],
@@ -123,27 +119,25 @@
         }
       },
       "Equity": {
-        "valor_eur": 153928.5,
-        "rendimiento_pct": -1.75,
+        "valor_eur": 153782.34,
+        "rendimiento_pct": -1.83,
         "incompleto": false,
         "posiciones_excluidas": [],
         "tiene_proxy": true,
         "posiciones_proxy": [
-          "EQQQ",
-          "VUSA"
+          "EQQQ"
         ],
         "tiene_ancla_rechazada": false,
         "posiciones_ancla_rechazada": []
       },
       "Total": {
-        "valor_eur": 202062.88,
-        "rendimiento_pct": -1.62,
+        "valor_eur": 201904.14,
+        "rendimiento_pct": -1.68,
         "incompleto": false,
         "posiciones_excluidas": [],
         "tiene_proxy": true,
         "posiciones_proxy": [
-          "EQQQ",
-          "VUSA"
+          "EQQQ"
         ],
         "tiene_ancla_rechazada": false,
         "posiciones_ancla_rechazada": []
